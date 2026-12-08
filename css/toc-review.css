@@ -1,0 +1,24 @@
+/* Only the new TOC review controls; EPUB styles and existing controls are unchanged. */
+.tocBodyPreview,.tocExcluded{margin:0 0 10px;border:1px solid var(--ui-line);border-radius:10px;background:#fff;overflow:hidden}
+.tocBodyPreview>summary,.tocExcluded>summary{padding:9px 12px;cursor:pointer;font-size:13px;font-weight:700;color:var(--ui-text);overflow-wrap:anywhere}
+.tocBodyPreview>summary:focus-visible,.tocExcluded>summary:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-3px}
+.tocInlineBody:not([open]){display:none}
+.tocBodyToggle{flex-shrink:0;width:auto;padding:4px 8px;border-radius:8px;background:#fff;border:1px solid var(--ui-line);color:#5E8F58;font-size:12px;white-space:nowrap}
+.tocBodyToggle:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.tocBodyToggle[aria-expanded="true"]{background:var(--ui-soft)}
+.tocBodyContent{padding:0 10px 10px}
+.tocReviewHint{margin:8px 0;font-size:12px;line-height:1.6;color:#677387}
+.tocExcluded>.tocReviewHint{padding:0 12px}
+.tocExcludedList,.tocBodyLines{max-height:380px;overflow:auto;overscroll-behavior:contain}
+.tocBodyLine{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px dotted var(--ui-line)}
+.tocBodyNumber{flex:0 0 34px;text-align:right;color:#78869b;font-size:11px;line-height:1.8}
+.tocBodyText{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
+.tocBodyBlank{height:10px}
+.tocExcludedRow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px dotted var(--ui-line)}
+.tocExcludedRow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.tocExcludedTitle{display:block;white-space:pre-wrap;font-size:13px}
+.tocExcludedRow small{color:#78869b;font-size:11px}
+.tocBodyLine button,.tocBodyPaging button,.tocExcludedRow button{flex-shrink:0;width:auto;margin:0;padding:5px 8px;border:1px solid var(--ui-line);border-radius:7px;background:#f3f8ff;color:#486e9c;font-size:11px;line-height:1.5}
+.tocBodyPaging{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-size:12px}
+.tocBodyPaging button:disabled{opacity:.45;cursor:default}
+@media(max-width:520px){.tocBodyNumber{flex-basis:24px}.tocBodyLine{gap:5px}.tocBodyLine button{padding:5px;font-size:10px}}
