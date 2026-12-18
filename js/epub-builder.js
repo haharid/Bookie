@@ -253,8 +253,7 @@ function currentEpubModifiedTimestamp(){
   return new Date().toISOString().replace(/\.\d{3}Z$/,"Z");
 }
 
-function currentGameCssForEpub(){
-  const base=typeof GAME_CSS!=="undefined" ? GAME_CSS : "";
+function currentGameCssForEpub(base=typeof GAME_CSS!=="undefined" ? GAME_CSS : ""){
   if(typeof BookieGameModeSettings!=="undefined"){
     return BookieGameModeSettings.buildEpubCss(base);
   }
@@ -336,7 +335,10 @@ async function prepareCoverForEpub(file){
   };
 }
 
+let bookieExportActive = false;
 async function makeEPUB(){
+  if(bookieExportActive) return;
+  bookieExportActive = true;
   try{
     const loaded = await ensureJSZip();
     if(!loaded || !window.JSZip){
@@ -412,20 +414,29 @@ async function makeEPUB(){
     const selectedFont=(typeof BookieFontSettings!=="undefined")
       ? BookieFontSettings.selectedForEpub()
       : null;
-    const epubStyleCss=(typeof BookieFontSettings!=="undefined")
-      ? BookieFontSettings.makeEpubCss(EPUB_CSS,selectedFont)
-      : EPUB_CSS;
-
-    oebps.file("epub.css", epubStyleCss, {compression:"DEFLATE"});
-    oebps.file("board.css", BOARD_CSS, {compression:"DEFLATE"});
-    oebps.file("sns.css", SNS_CSS, {compression:"DEFLATE"});
-    oebps.file("game.css", currentGameCssForEpub(), {compression:"DEFLATE"});
+    const embeddedStyles={"epub.css":EPUB_CSS,"game.css":GAME_CSS,"board.css":BOARD_CSS,"sns.css":SNS_CSS,"bubble.css":BUBBLE_CSS};
+    function editionStyles(source){
+      const sheet=window.BookieEffectCatalog?.wrapperStyles?.(source) || {...source};
+      if(typeof BookieFontSettings!=="undefined"){
+        sheet["epub.css"]=BookieFontSettings.makeEpubCss(sheet["epub.css"],selectedFont);
+      }
+      sheet["game.css"]=currentGameCssForEpub(sheet["game.css"]);
+      return sheet;
+    }
+    const joinStyles=sheet=>Object.keys(embeddedStyles).map(name=>sheet[name]).join("\n");
+    const initialStyles=editionStyles(embeddedStyles);
+    oebps.file("epub.css",initialStyles["epub.css"],{compression:"DEFLATE"});
+    oebps.file("board.css",initialStyles["board.css"],{compression:"DEFLATE"});
+    oebps.file("sns.css",initialStyles["sns.css"],{compression:"DEFLATE"});
+    oebps.file("bubble.css",initialStyles["bubble.css"],{compression:"DEFLATE"});
+    oebps.file("game.css",initialStyles["game.css"],{compression:"DEFLATE"});
 
     let manifest=`<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
 <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
 <item id="css" href="epub.css" media-type="text/css"/>
 <item id="boardcss" href="board.css" media-type="text/css"/>
 <item id="snscss" href="sns.css" media-type="text/css"/>
+<item id="bubblecss" href="bubble.css" media-type="text/css"/>
 <item id="gamecss" href="game.css" media-type="text/css"/>`;
 
     if(selectedFont){
@@ -475,6 +486,7 @@ async function makeEPUB(){
 <link rel="stylesheet" type="text/css" href="game.css"/>
 <link rel="stylesheet" type="text/css" href="board.css"/>
 <link rel="stylesheet" type="text/css" href="sns.css"/>
+<link rel="stylesheet" type="text/css" href="bubble.css"/>
 <style>html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow:hidden;}body{display:flex;align-items:center;justify-content:center;}div.cover{display:flex;align-items:center;justify-content:center;width:100%;height:100%;margin:0;padding:0;}img.cover{display:block;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;object-fit:contain;}</style>
 </head>
 <body>
@@ -528,6 +540,7 @@ async function makeEPUB(){
     CHAPTERS_PER_FILE = parseInt(document.getElementById("chapterSplitMode").value, 10) || 1;
     const fileCount=Math.ceil(totalChapters/CHAPTERS_PER_FILE);
     const generatedPartFiles=[];
+    const editorEntries=[];
     setProgress(0,totalChapters,"챕터 처리 준비 중...");
 
     for(let fileNo=0; fileNo<fileCount; fileNo++){
@@ -545,6 +558,7 @@ async function makeEPUB(){
 <link rel="stylesheet" type="text/css" href="game.css"/>
 <link rel="stylesheet" type="text/css" href="board.css"/>
 <link rel="stylesheet" type="text/css" href="sns.css"/>
+<link rel="stylesheet" type="text/css" href="bubble.css"/>
 </head>
 <body>`);
 
@@ -553,6 +567,7 @@ async function makeEPUB(){
         const end=endByLineIndex[start] || lines.length;
         const ch=tocTitleMap[start] || lineByIndex(start).trim();
         const content=textBetweenLines(bodyStartByLineIndex[start],end);
+        editorEntries.push({filename,title:ch,raw:content});
         const href=singleChapterFile ? filename : `${filename}#ch${i+1}`;
 
         hrefByLineIndex[start] = href;
@@ -654,6 +669,7 @@ async function makeEPUB(){
 <link rel="stylesheet" type="text/css" href="game.css"/>
 <link rel="stylesheet" type="text/css" href="board.css"/>
 <link rel="stylesheet" type="text/css" href="sns.css"/>
+<link rel="stylesheet" type="text/css" href="bubble.css"/>
 </head>
 <body>
 
@@ -745,80 +761,116 @@ ${coverBlob ? `<meta name="cover" content="coverimg"/>` : ""}
 ${coverBlob ? `<guide><reference type="cover" title="Cover" href="cover.xhtml"/></guide>` : ""}
 </package>`,{compression:"DEFLATE"});
 
-    if(typeof BookieOptimizerEngine !== "undefined"){
-      log("EPUB 리소스 최적화 중...");
-      const optimizerReport = await BookieOptimizerEngine.optimize(zip);
-      if(optimizerReport.duplicateFiles > 0){
-        log(`중복 리소스 ${optimizerReport.duplicateFiles}개 제거 대상 처리`);
-      }else{
-        log("중복 리소스 없음");
+    async function saveEdition(editedFiles){
+      // Keep the original package available if validation, compression or download fails.
+      const packageZip = editedFiles ? zip.clone() : zip;
+      if(editedFiles) packageZip.files = Object.assign(Object.create(null),zip.files);
+      for(const file of editedFiles || []){
+        packageZip.file("OEBPS/"+file.filename,file.xhtml,{compression:"DEFLATE"});
       }
-      if(optimizerReport.unusedRemovedFiles > 0){
-        log(`미사용 리소스 ${optimizerReport.unusedRemovedFiles}개 제거 (${optimizerReport.unusedSavedBytes} bytes)`);
-      }else{
-        log("미사용 리소스 없음");
+      if(typeof BookieOptimizerEngine !== "undefined"){
+        log("EPUB 리소스 최적화 중...");
+        const optimizerReport = await BookieOptimizerEngine.optimize(packageZip);
+        if(optimizerReport.duplicateFiles > 0){
+          log(`중복 리소스 ${optimizerReport.duplicateFiles}개 제거 대상 처리`);
+        }else{
+          log("중복 리소스 없음");
+        }
+        if(optimizerReport.unusedRemovedFiles > 0){
+          log(`미사용 리소스 ${optimizerReport.unusedRemovedFiles}개 제거 (${optimizerReport.unusedSavedBytes} bytes)`);
+        }else{
+          log("미사용 리소스 없음");
+        }
+        if(optimizerReport.junkFilesRemoved > 0){
+          log(`불필요한 메타 파일 ${optimizerReport.junkFilesRemoved}개 제거`);
+        }else{
+          log("불필요한 메타 파일 없음");
+        }
+        if(optimizerReport.opfFilesChanged > 0){
+          const opfChanges = optimizerReport.opfMetadataDuplicatesRemoved
+            + optimizerReport.opfDuplicateManifestItemsRemoved
+            + optimizerReport.opfMissingManifestItemsRemoved
+            + optimizerReport.opfDanglingSpineItemsRemoved
+            + optimizerReport.opfDanglingCoverMetaRemoved
+            + optimizerReport.opfDanglingGuideReferencesRemoved;
+          log(`OPF ${optimizerReport.opfFilesChanged}개 정리 (${opfChanges}개 항목)`);
+        }else{
+          log("OPF 정리 항목 없음");
+        }
+        if(optimizerReport.zipDirectoryEntriesRemoved > 0){
+          log(`ZIP 빈 폴더 엔트리 ${optimizerReport.zipDirectoryEntriesRemoved}개 정리`);
+        }
+        if(optimizerReport.summary){
+          log("──────── Optimizer Report ────────");
+          optimizerReport.summary.split("\n").forEach(line => log(line));
+        }
       }
-      if(optimizerReport.junkFilesRemoved > 0){
-        log(`불필요한 메타 파일 ${optimizerReport.junkFilesRemoved}개 제거`);
-      }else{
-        log("불필요한 메타 파일 없음");
-      }
-      if(optimizerReport.opfFilesChanged > 0){
-        const opfChanges = optimizerReport.opfMetadataDuplicatesRemoved
-          + optimizerReport.opfDuplicateManifestItemsRemoved
-          + optimizerReport.opfMissingManifestItemsRemoved
-          + optimizerReport.opfDanglingSpineItemsRemoved
-          + optimizerReport.opfDanglingCoverMetaRemoved
-          + optimizerReport.opfDanglingGuideReferencesRemoved;
-        log(`OPF ${optimizerReport.opfFilesChanged}개 정리 (${opfChanges}개 항목)`);
-      }else{
-        log("OPF 정리 항목 없음");
-      }
-      if(optimizerReport.zipDirectoryEntriesRemoved > 0){
-        log(`ZIP 빈 폴더 엔트리 ${optimizerReport.zipDirectoryEntriesRemoved}개 정리`);
-      }
-      if(optimizerReport.summary){
-        log("──────── Optimizer Report ────────");
-        optimizerReport.summary.split("\n").forEach(line => log(line));
-      }
+
+      log("EPUB 파일 만드는 중...");
+
+      const blob=await packageZip.generateAsync({
+        type:"blob",
+        compression:"DEFLATE",
+        compressionOptions:{level:9},
+        mimeType:"application/epub+zip",
+        platform:"DOS",
+        comment:""
+      });
+
+      log("다운로드 시작...");
+
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+
+      a.href=url;
+      const safeAuthor = author ? author.trim() : "";
+
+      a.download = safeAuthor
+        ? `${title}-${safeAuthor}.epub`
+        : `${title}.epub`;
+
+      document.body.appendChild(a);
+      a.click();
+
+      setTimeout(()=>{
+        URL.revokeObjectURL(url);
+        a.remove();
+      },3000);
+
+      finishProgress();
+      log("완료!");
     }
 
-    log("EPUB 파일 만드는 중...");
-
-    const blob=await zip.generateAsync({
-      type:"blob",
-      compression:"DEFLATE",
-      compressionOptions:{level:9},
-      mimeType:"application/epub+zip",
-      platform:"DOS",
-      comment:""
-    });
-
-    log("다운로드 시작...");
-
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-
-    a.href=url;
-    const safeAuthor = author ? author.trim() : "";
-
-    a.download = safeAuthor
-      ? `${title}-${safeAuthor}.epub`
-      : `${title}.epub`;
-
-    document.body.appendChild(a);
-    a.click();
-
-    setTimeout(()=>{
-      URL.revokeObjectURL(url);
-      a.remove();
-    },3000);
-
-    finishProgress();
-    log("완료!");
+    if(!window.BookieEffectEditor || typeof HTMLDialogElement === "undefined"){
+      await saveEdition();
+      return;
+    }
+    const baseFiles = reconciledFootnotes.files.map(file=>({...file,xhtml:formatXhtmlSource(file.xhtml)}));
+    const edition = BookieEffectExport.prepare(baseFiles,editorEntries);
+    const resources = {};
+    const previewCss=joinStyles(initialStyles);
+    // The wrapper selectors used for rendering are not part of the legacy draft key.
+    const bundledForDraft={...embeddedStyles,"game.css":currentGameCssForEpub()};
+    if(typeof BookieFontSettings!=="undefined") bundledForDraft["epub.css"]=BookieFontSettings.makeEpubCss(EPUB_CSS,selectedFont);
+    const draftKey=await BookieEffectExport.key(edition.chapters,title,author,joinStyles(bundledForDraft));
+    if(selectedFont) resources[selectedFont.href] = URL.createObjectURL(selectedFont.file);
+    try{
+      await window.BookieEffectEditor.open({
+        chapters:edition.chapters,css:previewCss,key:draftKey,resources,
+        save:async output=>{
+          const edited = edition.assemble(output);
+          await BookieEffectExport.validateNewLinks(zip,baseFiles,edited);
+          return saveEdition(edited);
+        }
+      });
+    }finally{
+      for(const url of Object.values(resources)) URL.revokeObjectURL(url);
+    }
 
   }catch(e){
     log("오류: "+(e && e.message ? e.message : e));
     alert("오류가 났어: "+(e && e.message ? e.message : e));
+  }finally{
+    bookieExportActive = false;
   }
 }

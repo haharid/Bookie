@@ -1,0 +1,23 @@
+.be-dialog.be-convert{width:min(640px,calc(100vw - 24px));height:min(640px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);padding:0}
+.be-convert[open]{display:flex;flex-direction:column;overflow:hidden}
+.be-convert::backdrop{background:rgba(45,53,47,.26);backdrop-filter:none}
+.be-convert-header,.be-convert-tools,.be-convert-actions{display:flex;align-items:center;gap:8px}
+.be-convert-header{padding:12px 18px;border-bottom:1px solid var(--be-rule)}
+.be-convert-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px}
+.be-convert-fields label,.be-convert-fields select{min-width:0;width:100%}
+.be-convert-tools{padding:0 18px 10px;flex-wrap:wrap;border-bottom:1px solid var(--be-rule)}
+.be-convert-tools span{margin-right:auto;color:var(--be-muted);font-size:13px}
+.be-convert-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.be-convert-row{display:flex;align-items:flex-start;gap:10px;padding:10px 18px;border-bottom:1px solid var(--be-rule);cursor:pointer}
+.be-convert-row input{flex:none;margin-top:3px}
+.be-convert-row:has(input:disabled){cursor:default;color:var(--be-muted)}
+.be-convert-excerpt{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.be-convert-excerpt strong,.be-convert-excerpt small,.be-convert-empty{font-size:13px}
+.be-convert-excerpt>span{font-size:14px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.be-convert-empty{padding:18px;color:var(--be-muted)}
+.be-convert-excerpt small,.be-convert-error{color:#8b413a}
+.be-convert-error{margin:0;padding:6px 18px;font-size:13px}
+.be-convert-error:empty{display:none}
+.be-convert-actions{flex:none;flex-wrap:wrap;justify-content:flex-end;padding:10px 18px;border-top:1px solid var(--be-rule)}
+.be-convert-actions button:first-child:not(:nth-last-child(2)){margin-right:auto}
+@media(max-width:480px){.be-convert-fields,.be-convert-actions,.be-convert-header,.be-convert-tools,.be-convert-row{padding-left:10px;padding-right:10px}.be-convert-fields{gap:8px}}

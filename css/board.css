@@ -1,4 +1,7 @@
-@charset "utf-8";
+@charset "UTF-8";
+/* 게시판·검색·카드 */
+
+/* 게시판·검색·카드 */
 /* Styles for css */
 
 .bb,
@@ -13,6 +16,7 @@
 
     /* 전체 */
 
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .bb {
       display: block;
       margin: 1.5em 0.25em;
@@ -40,6 +44,7 @@
       box-decoration-break: clone;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .bb p {
       display: block;
       margin: 0;
@@ -54,6 +59,7 @@
 
     /* 게시판명 */
 
+/* 배경 · 테두리 · 글자색 설정 */
 .bb-n {
       padding: 0.35em 0.5em !important;
 
@@ -71,6 +77,7 @@
 
     /* 제목 전용 칸 */
 
+/* 배경 · 테두리 · 글자색 설정 */
 .bb-t {
       padding: 0.65em 0.55em !important;
 
@@ -90,6 +97,7 @@
       break-after: avoid;
 }
     
+/* 테두리 설정 */
 .bb > .bb-t:first-child {
   border-top: 0.18em solid #8d7aae;
   border-left: 0;
@@ -97,6 +105,7 @@
 
     /* 작성자 전용 칸 */
 
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .bb-a {
       padding: 0.35em 0.5em !important;
 
@@ -116,6 +125,7 @@
 
     /* 본문 */
 
+/* 배경 · 테두리 · 배치 설정 */
 .bb-c {
       display: block;
       padding: 0.85em 0.6em 1em 0.6em;
@@ -129,6 +139,7 @@
       break-inside: auto;
 }
 
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
 .bb-c p {
       margin: 0.45em 0 !important;
 
@@ -142,6 +153,7 @@
 
     /* 댓글 전체 */
 
+/* 배경 · 배치 설정 */
 .bb-list {
       display: block;
 
@@ -155,6 +167,7 @@
 
     /* 댓글 또는 댓글(12) */
 
+/* 배경 · 테두리 · 글자색 설정 */
 .bb-count {
       padding: 0.5em 0.65em !important;
 
@@ -171,6 +184,7 @@
 
     /* 일반 댓글 */
 
+/* 배경 · 테두리 · 글자색 설정 */
 .bb-m {
       padding: 0.68em 0.55em !important;
 
@@ -187,6 +201,7 @@
       break-inside: auto;
 }
 
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
 .bb-m strong {
       margin-right: 0.45em;
 
@@ -198,6 +213,7 @@
     /* 대댓글
        화살표는 CSS에 없으며 본문에 직접 입력 */
 
+/* 배경 · 테두리 · 글자색 설정 */
 .bb-r {
       margin-left: 1em !important;
       padding: 0.62em 0.5em !important;
@@ -216,6 +232,7 @@
       break-inside: auto;
 }
 
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
 .bb-r strong {
       margin-right: 0.45em;
 
@@ -225,16 +242,19 @@
 }
 
 
+/* 테두리 · 글자 크기 설정 */
 .fan_title {
   font-size: 1em;
   font-weight: bold;
   border-bottom: 1px solid #A9A9A9;
 }
+/* 테두리 · 글자 크기 설정 */
 .fan_title1 {
   font-size: 0.8em;
   font-weight: bold;
   border-bottom: 1px solid #A9A9A9;
 }
+/* 테두리 · 안쪽 여백 설정 */
 .re_border {
   border-bottom: 1px dotted #A9A9A9;
   padding-left: 1em;
@@ -246,6 +266,7 @@
        뉴스기사
    ======================= */
 
+/* 배경 · 글자색 · 배치 설정 */
    .news-wrap {
       display: block;
       margin: 1.2em 0.5em;
@@ -259,6 +280,7 @@
       text-indent: 0;
     }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-brand {
       margin: 0;
       padding: 0 0 0.55em 0;
@@ -270,6 +292,7 @@
       text-align: left;
     }
 
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
 .news-brand-sub {
       margin-left: 0.45em;
       color: #8a8a8a;
@@ -277,6 +300,7 @@
       font-weight: normal;
     }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .news-category {
       margin: 1.3em 0 0.55em 0;
       padding: 0;
@@ -287,6 +311,7 @@
       text-align: left;
     }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .news-title {
       margin: 0;
       padding: 0;
@@ -298,6 +323,7 @@
       page-break-after: avoid;
     }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .news-subtitle {
       margin: 0.75em 0 0 0;
       padding: 0;
@@ -307,6 +333,7 @@
       text-align: left;
     }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-meta {
       margin: 1.2em 0 0 0;
       padding: 0 0 0.9em 0;
@@ -317,11 +344,13 @@
       text-align: left;
     }
 
+/* 글자색 설정 */
 .news-reporter {
       color: #444444;
       font-weight: bold;
     }
 
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .news-summary {
       margin: 1.35em 0 1.2em 0;
       padding: 0.8em 0.9em;
@@ -334,12 +363,14 @@
       text-align: left;
     }
 
+/* 배치 · 바깥 여백 · 안쪽 여백 설정 */
 .news-body {
       display: block;
       margin: 0;
       padding: 0;
     }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .news-body p {
       margin: 0.9em 0;
       padding: 0;
@@ -351,6 +382,7 @@
       text-indent: 0;
     }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-quote {
       display: block;
       margin: 1.35em 0;
@@ -365,6 +397,7 @@
       text-indent: 0;
     }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .news-caption {
       margin: 0.4em 0 1.2em 0 !important;
       color: #888888 !important;
@@ -373,6 +406,7 @@
       text-align: left !important;
     }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-end {
       margin: 1.6em 0 0 0;
       padding: 0.8em 0 0 0;
@@ -383,6 +417,7 @@
       text-align: left;
     }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .news-copyright {
       margin: 1em 0 0 0;
       padding: 0;
@@ -392,6 +427,7 @@
       text-align: left;
     }
 
+/* 배경 · 테두리 · 글자색 설정 */
 .news-simple {
       display: block;
       margin: 0.9em 0.3em;
@@ -402,6 +438,7 @@
       font-size: 0.92em;
 }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-simple-title {
       margin: 0;
       padding: 0 0 0.5em 0;
@@ -415,12 +452,14 @@
       page-break-after: avoid;
 }
 
+/* 배치 · 바깥 여백 · 안쪽 여백 설정 */
 .news-simple-body {
       display: block;
       margin: 0.7em 0 0 0;
       padding: 0;
 }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .news-simple-body p {
       margin: 0.55em 0;
       padding: 0;
@@ -432,6 +471,7 @@
       text-indent: 0;
 }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-simple-reporter {
       margin: 0.9em 0 0 0;
       padding: 0.5em 0 0 0;
@@ -443,11 +483,13 @@
       text-indent: 0;
 }
 
+/* 글자색 설정 */
 .news-simple-reporter strong {
       color: #444444;
 }
 
 /* 기사 댓글 · 대댓글: 간단형과 상세형 공용 */
+/* 글자 정렬 · 글자색 · 배치 설정 */
 .news-comments {
       display: block;
       margin: 1.4em 0 0;
@@ -460,6 +502,7 @@
       page-break-inside: auto;
 }
 
+/* 글자 정렬 · 글자 크기 · 바깥 여백 설정 */
 .news-comments p {
       margin: 0;
       padding: 0;
@@ -471,6 +514,7 @@
       text-indent: 0;
 }
 
+/* 배경 · 테두리 · 글자색 설정 */
 .news-comments .news-comment-count {
       margin: 0;
       padding: 0.55em 0.65em;
@@ -483,6 +527,7 @@
       page-break-after: avoid;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .news-comments .news-comment-sort {
       display: inline;
       margin-left: 0.8em;
@@ -491,6 +536,7 @@
       font-weight: normal;
 }
 
+/* 테두리 · 글자색 · 글자 크기 설정 */
 .news-comments .news-comment {
       display: block;
       margin: 0;
@@ -503,6 +549,7 @@
       page-break-inside: auto;
 }
 
+/* 배경 · 테두리 · 글자색 설정 */
 .news-comments .news-reply {
       display: block;
       margin: 0 0 0 1.1em;
@@ -517,6 +564,7 @@
       page-break-inside: auto;
 }
 
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
 .news-comments .news-comment-name {
       margin-right: 0.45em;
       color: #315f9b;
@@ -524,6 +572,7 @@
       font-weight: bold;
 }
 
+/* 글자색 · 글자 크기 설정 */
 .news-comments .news-comment-meta {
       color: #888888;
       font-size: 0.86em;
@@ -531,16 +580,19 @@
       page-break-after: avoid;
 }
 
+/* 글자 크기 설정 */
 .news-comments .news-comment-meta .news-comment-name {
       font-size: 1em;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .news-comments .news-comment-date {
       display: inline;
       color: #888888;
       font-size: 0.88em;
 }
 
+/* 배경 · 글자색 · 글자 크기 설정 */
 .news-comments .news-comment-best {
       display: inline;
       margin-right: 0.5em;
@@ -551,6 +603,7 @@
       font-weight: bold;
 }
 
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
 .news-comments .news-comment-text {
       margin: 0.35em 0 0;
       color: #333333;
@@ -558,6 +611,7 @@
       line-height: 1.7;
 }
 
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
 .news-comments .news-comment-reactions {
       margin: 0.5em 0 0;
       color: #777777;
@@ -570,6 +624,7 @@
 
     /* 제목들만 나열 */
 
+/* 배경 · 테두리 · 글자색 설정 */
 .news-list {
       display: block;
       margin: 0.9em 0.3em;
@@ -580,6 +635,7 @@
       font-size: 0.92em;
 }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-list-head {
       margin: 0;
       padding: 0 0 0.4em 0;
@@ -592,6 +648,7 @@
       text-indent: 0;
 }
 
+/* 테두리 · 글자 정렬 · 글자색 설정 */
 .news-headline {
       display: block;
       margin: 0;
@@ -606,6 +663,7 @@
       page-break-inside: avoid;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .news-headline-point {
       display: inline;
       margin-right: 0.35em;
@@ -617,6 +675,7 @@
    재난문자
    ======================= */
     /* 재난문자 전체 영역 */
+/* 배경 · 배치 · 바깥 여백 설정 */
     div.rdem-wrap {
       display: block;
       margin: 0.5em;
@@ -627,6 +686,7 @@
     }
 
     /* 재난문자 한 개 */
+/* 배경 · 테두리 · 글자색 설정 */
     div.rdem-wrap > div.rdem-card {
       display: block;
       margin: 0 0 0.65em;
@@ -646,6 +706,7 @@
       box-decoration-break: clone;
     }
 
+/* 배치 설정 */
     div.rdem-wrap > div.rdem-card > p {
       display: block;
       text-indent: 0;
@@ -655,6 +716,7 @@
     }
 
     /* 날짜와 시간 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
     div.rdem-wrap p.rdem-date {
       position: relative;
       min-height: 1.55em;
@@ -672,6 +734,7 @@
     }
 
     /* 노란 경고 아이콘 */
+/* 글자색 · 글자 크기 설정 */
     div.rdem-wrap p.rdem-date:before {
       content: "⚠";
       position: absolute;
@@ -685,6 +748,7 @@
     }
 
     /* 상단 긴급재난문자 */
+/* 글자색 · 글자 크기 설정 */
     div.rdem-wrap p.rdem-date:after {
       content: "긴급재난문자";
       position: absolute;
@@ -698,6 +762,7 @@
     }
 
     /* 수정 가능한 굵은 제목 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
     div.rdem-wrap p.rdem-subject {
       clear: both;
       margin: 0.42em 0 0.08em;
@@ -713,6 +778,7 @@
     }
 
     /* 재난문자 내용 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
     div.rdem-wrap p.rdem-message {
       margin: 0;
       padding: 0;
@@ -733,6 +799,7 @@
   새시스템
    ======================= */
 /* 공통 박스 */
+/* 테두리 · 글자 크기 · 바깥 여백 설정 */
 .ffl {
 	margin: 1em 0.5em;
 	padding: 0.32em;
@@ -743,6 +810,7 @@
 }
 
 /* 내부 영역 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .ffl-i {
 	padding: 0.4em 0.5em;
 	background-color: #fafafa;
@@ -752,6 +820,7 @@
 }
 
 /* 제목 */
+/* 테두리 · 글자 정렬 · 글자 크기 설정 */
 .ffl-t {
 	display: block;
 	margin: 0 0 0.3em 0;
@@ -765,6 +834,7 @@
 }
 
 /* 일반 내용 */
+/* 글자 정렬 · 글자 크기 · 바깥 여백 설정 */
 .ffl-i p {
 	margin: 0 !important;
 	padding: 0 !important;
@@ -775,51 +845,61 @@
 }
 
 /* 파랑 */
+/* 배경 · 테두리 설정 */
 .ffl-b {
 	background-color: #afbeda;
 	border-color: #29285d;
 }
 
+/* 글자색 설정 */
 .ffl-b .ffl-i {
 	color: #475c78;
 }
 
+/* 배경 · 글자색 설정 */
 .ffl-b .ffl-t {
 	background-color: #d9deea;
 	color: #3268a4;
 }
 
 /* 핑크 */
+/* 배경 · 테두리 설정 */
 .ffl-p {
 	background-color: #efb8d1;
 	border-color: #824064;
 }
 
+/* 글자색 설정 */
 .ffl-p .ffl-i {
 	color: #765166;
 }
 
+/* 배경 · 글자색 설정 */
 .ffl-p .ffl-t {
 	background-color: #f6dce8;
 	color: #b34f7d;
 }
 
 /* 노랑 */
+/* 배경 · 테두리 설정 */
 .ffl-y {
 	background-color: #efd47c;
 	border-color: #80641e;
 }
 
+/* 글자색 설정 */
 .ffl-y .ffl-i {
 	color: #6f5927;
 }
 
+/* 배경 · 글자색 설정 */
 .ffl-y .ffl-t {
 	background-color: #faedb9;
 	color: #a2740e;
 }
 
 /* 빨간색 */
+/* 글자색 설정 */
 .ffl-r .ffl-i,
 .ffl-r .ffl-t,
 .ffl-r .ffl-i p {
@@ -834,6 +914,7 @@
 }
 
 /* 빨간색 + 볼드 */
+/* 글자색 설정 */
 .ffl-rb .ffl-i,
 .ffl-rb .ffl-t,
 .ffl-rb .ffl-i p {
@@ -842,6 +923,7 @@
 }
 
 /* 하늘색 글자 그림자 */
+/* 글자 그림자 설정 */
 .ffl-s .ffl-i,
 .ffl-s .ffl-t,
 .ffl-s .ffl-i p {
@@ -877,13 +959,15 @@
 	}
 }
 
+/* 깜박임·움직임 설정 */
 .ffl.ffl-v {
 	animation: fflVibrate 0.3s infinite;
 }
 
 
 
-  .aboard.sarcastic {
+/* 상자 그림자 · 배경 · 테두리 설정 */
+  .board-system-box.board-sarcastic {
     background: #1a1a1a;
     border: 2px solid #444;
     border-radius: 8px;
@@ -899,7 +983,8 @@
       0 0 8px rgba(0,0,0,0.3);
   }
 
-  .atext {
+/* 깜박임·움직임 · 글자 그림자 설정 */
+  .board-system-text {
     text-shadow:
       0 0 4px rgba(255,255,255,0.4),
       0 0 10px rgba(150,150,150,0.25);
@@ -914,6 +999,7 @@
   /* =======================
    줄메모
    ======================= */
+/* 배경 · 테두리 · 글자 정렬 설정 */
   .linememo {
     width: 82%;
     margin: 1.2em auto;
@@ -925,7 +1011,825 @@
     text-indent: 0;
     line-height: 2em;
   }
+/* 바깥 여백 설정 */
   .linememo p {
     margin: 0;
     text-indent: 0;
   }
+
+/* ── 행 단위 목록 ── */
+
+/* 테두리 · 바깥 여백 설정 */
+.zx-b {
+    margin: 2em 0;
+    border-top: 0.12em solid #bbb;
+    border-bottom: 0.12em solid #bbb;
+}
+
+/* 한 줄 */
+/* 테두리 · 안쪽 여백 설정 */
+.zx-r {
+    position: relative;
+    padding: 0.5em 4em 0.5em 0.5em;
+    border-bottom: 0.06em solid #ddd;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+/* 내용 줄만 흰색 */
+/* 배경 설정 */
+.zx-r:not(.zx-h) {
+    background-color: #ffffff;
+}
+
+/* 제목 */
+/* 글자 크기 설정 */
+.zx-t {
+    font-size: 1em;
+    line-height: 1.2;
+    word-break: break-all;
+}
+
+/* 조회수 */
+/* 글자색 · 글자 크기 설정 */
+.zx-v {
+    position: absolute;
+    right: 0.5em;
+    top: 0.8em;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* 헤더 */
+/* 배경 설정 */
+.zx-h {
+    background-color: #e9edf3;
+    font-weight: bold;
+}
+
+/* ── 구글써치 ── */
+/* 전체 검색 화면 */
+/* 글자색 · 바깥 여백 · 안쪽 여백 설정 */
+.ggs-page {
+      width: 94%;
+      max-width: 34em;
+      margin: 2em auto;
+      padding: 1em 0.5em;
+      box-sizing: border-box;
+      color: #202124;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+
+    /* Google 글자 로고 */
+/* 글자 정렬 · 글자 크기 · 바깥 여백 설정 */
+.ggs-logo {
+      margin: 0 0 1em;
+      padding: 0;
+      font-size: 2.15em;
+      line-height: 1.2;
+      font-weight: bold;
+      letter-spacing: -0.08em;
+      text-align: center;
+      text-indent: 0;
+
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+/* 글자색 설정 */
+.ggs-blue {
+      color: #4285f4;
+    }
+/* 글자색 설정 */
+.ggs-red {
+      color: #ea4335;
+    }
+/* 글자색 설정 */
+.ggs-yellow {
+      color: #fbbc05;
+    }
+/* 글자색 설정 */
+.ggs-green {
+      color: #34a853;
+    }
+
+    /* 검색창과 자동완성 전체 */
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.ggs-panel {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      border: 0.06em solid #dadce0;
+      border-radius: 1.35em;
+      box-shadow: 0 0.22em 0.65em rgba(60, 64, 67, 0.18);
+      overflow: hidden;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+
+    /* 검색어가 입력된 부분 */
+/* 테두리 · 배치 · 바깥 여백 설정 */
+.ggs-search {
+      display: table;
+      width: 100%;
+      min-height: 3.1em;
+      margin: 0;
+      padding: 0.65em 0.8em;
+      box-sizing: border-box;
+      border-bottom: 0.06em solid #e7e7e7;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+/* 배치 설정 */
+.ggs-search-icon, .ggs-query, .ggs-close {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    /* 돋보기 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ggs-search-icon {
+      width: 2em;
+      color: #5f6368;
+      font-size: 1.15em;
+      line-height: 1;
+      text-align: left;
+    }
+
+    /* 입력된 검색어 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ggs-query {
+      color: #202124;
+      font-size: 1em;
+      line-height: 1.4;
+      text-align: left;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* 검색어 지우기 버튼 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ggs-close {
+      width: 1.8em;
+      color: #5f6368;
+      font-size: 1.4em;
+      line-height: 1;
+      font-weight: normal;
+      text-align: right;
+    }
+
+    /* 자동완성 목록 */
+/* 바깥 여백 · 안쪽 여백 설정 */
+.ggs-list {
+      margin: 0;
+      padding: 0.25em 0 0.45em;
+      box-sizing: border-box;
+    }
+
+    /* 자동완성 한 줄 */
+/* 배치 · 바깥 여백 · 안쪽 여백 설정 */
+.ggs-item {
+      display: table;
+      width: 100%;
+      min-height: 2.7em;
+      margin: 0;
+      padding: 0.55em 0.8em;
+      box-sizing: border-box;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+/* 배치 설정 */
+.ggs-item-icon, .ggs-item-text, .ggs-arrow {
+      display: table-cell;
+      vertical-align: middle;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ggs-item-icon {
+      width: 2em;
+      color: #5f6368;
+      font-size: 0.95em;
+      line-height: 1;
+      text-align: left;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ggs-item-text {
+      color: #202124;
+      font-size: 0.98em;
+      line-height: 1.4;
+      font-weight: normal;
+      text-align: left;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+/* 글자색 설정 */
+.ggs-item-text strong {
+      color: #202124;
+      font-weight: bold;
+    }
+
+    /* 검색창에 자동완성어 넣기 모양 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ggs-arrow {
+      width: 1.8em;
+      color: #5f6368;
+      font-size: 1.05em;
+      line-height: 1;
+      text-align: right;
+    }
+
+/* ── 기차표 ── */
+
+/* 배경 · 글자색 · 바깥 여백 설정 */
+.ticket-example {
+  background-color: #ffffff;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  color: #222;
+  line-height: 1.8;
+  margin: 1.2em;
+  overflow-x: hidden; /* 🔹 그림자 좌우 넘침 방지 */
+}
+
+/* 🎫 티켓 전체 */
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.ticket-example .ticket {
+  max-width: 520px;
+  margin: 2em auto;
+  background: linear-gradient(180deg, #fefefe 0%, #f9fafb 100%);
+  border: 1px solid #d0d6db;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); /* 🔹 그림자 약하게 */
+  padding: 1em 1.4em;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden; /* 🔹 내부 그림자 넘침 차단 */
+}
+
+/* 🎫 절취선 */
+/* 테두리 설정 */
+.ticket-example .ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #c8ccd0;
+  box-sizing: border-box;
+}
+
+/* 상단 정보 */
+/* 배치 · 바깥 여백 설정 */
+.ticket-example .ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1em;
+}
+/* 글자색 · 글자 크기 설정 */
+.ticket-example .ticket-logo {
+  font-weight: bold;
+  color: #1e4b8a;
+  font-size: 1.1em;
+}
+/* 글자색 · 글자 크기 설정 */
+.ticket-example .ticket-date {
+  font-size: 0.9em;
+  color: #777;
+}
+
+/* 본문: 출발/도착 */
+/* 배치 · 바깥 여백 설정 */
+.ticket-example .ticket-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.4em 0;
+}
+/* 글자 정렬 설정 */
+.ticket-example .station {
+  text-align: center;
+  flex: 1;
+}
+/* 글자색 · 글자 크기 설정 */
+.ticket-example .station .ticket-station-name {
+  font-size: 1.6em;
+  font-weight: 700;
+  color: #111;
+}
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.ticket-example .station .ticket-station-time {
+  font-size: 0.9em;
+  color: #555;
+  margin-top: 0.2em;
+}
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ticket-example .ticket-arrow {
+  font-size: 1.4em;
+  color: #1e4b8a;
+  flex: 0.3;
+  text-align: center;
+}
+
+/* 하단 세부 정보 */
+/* 테두리 · 글자색 · 글자 크기 설정 */
+.ticket-example .ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid #e3e7ea;
+  padding-top: 0.6em;
+  margin-top: 0.4em;
+  font-size: 0.9em;
+  color: #444;
+}
+
+/* 📱 모바일 반응형 */
+@media (max-width: 480px) {
+/* 글자 정렬 설정 */
+.ticket-example .ticket-body {
+    flex-direction: column;
+    text-align: center;
+  }
+/* 바깥 여백 설정 */
+.ticket-example .ticket-arrow {
+    transform: rotate(90deg);
+    margin: 0.4em 0;
+  }
+}
+
+/* ── 나무위키 ── */
+
+/* 바깥 여백 · 안쪽 여백 설정 */
+.seojun-wiki {
+      max-width: 36em;
+      margin: 1em auto;
+      padding: 0 0.4em;
+    }
+/* 글자 정렬 · 바깥 여백 설정 */
+.seojun-wiki .sjw-title {
+      margin: 0 0 0.4em;
+      font: bold 1.65em/1.3 sans-serif;
+      text-align: left;
+      text-indent: 0;
+      page-break-after: avoid;
+    }
+/* 테두리 · 글자 크기 설정 */
+.seojun-wiki .sjw-info {
+      width: 100%;
+      border: 2px solid #00796b;
+      border-collapse: collapse;
+      border-spacing: 0;
+      table-layout: fixed;
+      font-size: 0.95em;
+    }
+/* 테두리 · 안쪽 여백 설정 */
+.seojun-wiki .sjw-info th, .seojun-wiki .sjw-info td {
+      border: 1px solid #bdcfca;
+      padding: 0.35em 0.65em;
+      line-height: 1.45;
+      vertical-align: middle;
+    }
+/* 배경 · 글자 정렬 · 글자색 설정 */
+.seojun-wiki .sjw-info th {
+      width: 22%;
+      white-space: nowrap;
+      background-color: #00796b;
+      color: #fff;
+      font-family: sans-serif;
+      text-align: center;
+    }
+/* 배경 · 글자 정렬 · 글자색 설정 */
+.seojun-wiki .sjw-info td {
+      width: 78%;
+      background-color: #fff;
+      color: #202624;
+      text-align: left;
+    }
+/* 테두리 · 글자 정렬 · 바깥 여백 설정 */
+.seojun-wiki .sjw-section {
+      margin: 1.1em 0 0.45em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #aebcb8;
+      font: bold 1.25em/1.4 sans-serif;
+      text-align: left;
+      text-indent: 0;
+      page-break-after: avoid;
+    }
+/* 글자색 설정 */
+.seojun-wiki .sjw-number {
+      color: #008275;
+    }
+/* 글자 정렬 · 바깥 여백 설정 */
+.seojun-wiki .sjw-text {
+      margin: 0.55em 0;
+      line-height: 1.65;
+      text-align: left;
+      text-indent: 0;
+    }
+
+/* ── 뉴스맥시멈 ── */
+
+/* 배경 · 글자색 · 배치 설정 */
+.news-article-example .news-wrap {
+      display: block;
+      margin: 1.2em 0.5em;
+      padding: 0;
+      color: #222222;
+      background: #ffffff;
+    }
+.news-article-example .news-wrap p, .news-article-example .news-wrap h1 {
+      text-indent: 0;
+    }
+/* 테두리 · 글자 정렬 · 글자색 설정 */
+.news-article-example .news-brand {
+      margin: 0;
+      padding: 0 0 0.55em 0;
+      border-bottom: 0.18em solid #315f9b;
+      color: #315f9b;
+      font-size: 1.05em;
+      font-weight: bold;
+      line-height: 1.35;
+      text-align: left;
+    }
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.news-article-example .news-brand-sub {
+      margin-left: 0.45em;
+      color: #8a8a8a;
+      font-size: 0.65em;
+      font-weight: normal;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-category {
+      margin: 1.3em 0 0.55em 0;
+      padding: 0;
+      color: #315f9b;
+      font-size: 0.75em;
+      font-weight: bold;
+      line-height: 1.4;
+      text-align: left;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-title {
+      margin: 0;
+      padding: 0;
+      color: #111111;
+      font-size: 1.45em;
+      font-weight: bold;
+      line-height: 1.45;
+      text-align: left;
+      page-break-after: avoid;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-subtitle {
+      margin: 0.75em 0 0 0;
+      padding: 0;
+      color: #666666;
+      font-size: 0.88em;
+      line-height: 1.65;
+      text-align: left;
+    }
+/* 테두리 · 글자 정렬 · 글자색 설정 */
+.news-article-example .news-meta {
+      margin: 1.2em 0 0 0;
+      padding: 0 0 0.9em 0;
+      border-bottom: 0.08em solid #dedede;
+      color: #888888;
+      font-size: 0.7em;
+      line-height: 1.7;
+      text-align: left;
+    }
+/* 글자색 설정 */
+.news-article-example .news-reporter {
+      color: #444444;
+      font-weight: bold;
+    }
+/* 배경 · 테두리 · 글자 정렬 설정 */
+.news-article-example .news-summary {
+      margin: 1.35em 0 1.2em 0;
+      padding: 0.8em 0.9em;
+      border-left: 0.22em solid #315f9b;
+      background: #f4f7fb;
+      color: #333333;
+      font-size: 0.9em;
+      font-weight: bold;
+      line-height: 1.75;
+      text-align: left;
+    }
+/* 배치 · 바깥 여백 · 안쪽 여백 설정 */
+.news-article-example .news-body {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-body p {
+      margin: 0.9em 0;
+      padding: 0;
+      color: #292929;
+      font-size: 1em;
+      font-weight: normal;
+      line-height: 1.85;
+      text-align: justify;
+      text-indent: 0;
+    }
+/* 테두리 · 글자 정렬 · 글자색 설정 */
+.news-article-example .news-quote {
+      display: block;
+      margin: 1.35em 0;
+      padding: 0.8em 0.9em;
+      border-top: 0.08em solid #b8c8dc;
+      border-bottom: 0.08em solid #b8c8dc;
+      color: #315f9b;
+      font-size: 0.94em;
+      font-weight: bold;
+      line-height: 1.75;
+      text-align: center;
+      text-indent: 0;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-caption {
+      margin: 0.4em 0 1.2em 0 !important;
+      color: #888888 !important;
+      font-size: 0.72em !important;
+      line-height: 1.55 !important;
+      text-align: left !important;
+    }
+/* 테두리 · 글자 정렬 · 글자색 설정 */
+.news-article-example .news-end {
+      margin: 1.6em 0 0 0;
+      padding: 0.8em 0 0 0;
+      border-top: 0.08em solid #dedede;
+      color: #777777;
+      font-size: 0.75em;
+      line-height: 1.65;
+      text-align: left;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-copyright {
+      margin: 1em 0 0 0;
+      padding: 0;
+      color: #aaaaaa;
+      font-size: 0.65em;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    /* 기사 댓글 · 대댓글: 간단형과 상세형 공용 */
+/* 글자 정렬 · 글자색 · 배치 설정 */
+.news-article-example .news-comments {
+          display: block;
+          margin: 1.4em 0 0;
+          padding: 0;
+          color: #333333;
+          text-align: left;
+          text-indent: 0;
+          word-wrap: break-word;
+          overflow-wrap: break-word;
+          page-break-inside: auto;
+    }
+/* 글자 정렬 · 글자 크기 · 바깥 여백 설정 */
+.news-article-example .news-comments p {
+          margin: 0;
+          padding: 0;
+          font-size: 1em;
+          font-weight: normal;
+          font-style: normal;
+          line-height: 1.7;
+          text-align: left;
+          text-indent: 0;
+    }
+/* 배경 · 테두리 · 글자색 설정 */
+.news-article-example .news-comments .news-comment-count {
+          margin: 0;
+          padding: 0.55em 0.65em;
+          border-top: 0.18em solid #315f9b;
+          border-bottom: 0.08em solid #dedede;
+          background: #f4f7fb;
+          color: #315f9b;
+          font-size: 0.86em;
+          font-weight: bold;
+          page-break-after: avoid;
+    }
+/* 글자색 · 글자 크기 · 배치 설정 */
+.news-article-example .news-comments .news-comment-sort {
+          display: inline;
+          margin-left: 0.8em;
+          color: #888888;
+          font-size: 0.8em;
+          font-weight: normal;
+    }
+/* 테두리 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-comments .news-comment {
+          display: block;
+          margin: 0;
+          padding: 0.8em 0.15em;
+          border-bottom: 0.08em solid #dedede;
+          color: #333333;
+          font-size: 0.92em;
+          line-height: 1.7;
+          text-indent: 0;
+          page-break-inside: auto;
+    }
+/* 배경 · 테두리 · 글자색 설정 */
+.news-article-example .news-comments .news-reply {
+          display: block;
+          margin: 0 0 0 1.1em;
+          padding: 0.7em 0.75em;
+          border-left: 0.15em solid #b8c8dc;
+          border-bottom: 0.08em solid #dedede;
+          background: #f4f7fb;
+          color: #444444;
+          font-size: 0.92em;
+          line-height: 1.7;
+          text-indent: 0;
+          page-break-inside: auto;
+    }
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.news-article-example .news-comments .news-comment-name {
+          margin-right: 0.45em;
+          color: #315f9b;
+          font-size: 0.88em;
+          font-weight: bold;
+    }
+/* 글자색 · 글자 크기 설정 */
+.news-article-example .news-comments .news-comment-meta {
+          color: #888888;
+          font-size: 0.86em;
+          line-height: 1.6;
+          page-break-after: avoid;
+    }
+/* 글자 크기 설정 */
+.news-article-example .news-comments .news-comment-meta .news-comment-name {
+          font-size: 1em;
+    }
+/* 글자색 · 글자 크기 · 배치 설정 */
+.news-article-example .news-comments .news-comment-date {
+          display: inline;
+          color: #888888;
+          font-size: 0.88em;
+    }
+/* 배경 · 글자색 · 글자 크기 설정 */
+.news-article-example .news-comments .news-comment-best {
+          display: inline;
+          margin-right: 0.5em;
+          padding: 0.1em 0.35em;
+          background: #315f9b;
+          color: #ffffff;
+          font-size: 0.78em;
+          font-weight: bold;
+    }
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.news-article-example .news-comments .news-comment-text {
+          margin: 0.35em 0 0;
+          color: #333333;
+          font-size: 1em;
+          line-height: 1.7;
+    }
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.news-article-example .news-comments .news-comment-reactions {
+          margin: 0.5em 0 0;
+          color: #777777;
+          font-size: 0.75em;
+          line-height: 1.6;
+    }
+
+/* ── 명함 ── */
+
+/* 바깥 여백 설정 */
+.bcv-wrap {
+  width: 90%;
+  max-width: 20em;
+  margin: 1.5em auto;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.bcv-card {
+  width: 100%;
+  padding: 1em 1.1em 0.9em;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 0.25em;
+  box-shadow: 0 0.2em 0.55em rgba(0, 0, 0, 0.12);
+  color: #171717;
+  font-family: sans-serif;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.bcv-org {
+  color: #333333;
+  font-size: 0.8em;
+  line-height: 1.35;
+  font-weight: bold;
+  text-align: left;
+  text-indent: 0;
+  word-wrap: break-word;
+}
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.bcv-role {
+  margin-top: 0.3em;
+  color: #666666;
+  font-size: 0.78em;
+  line-height: 1.35;
+  text-align: left;
+  text-indent: 0;
+}
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.bcv-name {
+  margin-top: 0.9em;
+  color: #111111;
+  font-size: 1.2em;
+  line-height: 1.2;
+  font-weight: bold;
+  text-align: right;
+  text-indent: 0;
+}
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.bcv-phone {
+  margin-top: 0.25em;
+  color: #555555;
+  font-size: 0.82em;
+  line-height: 1.3;
+  text-align: right;
+  text-indent: 0;
+}
+
+/* ── 줄메모 ── */
+
+/* 배경 · 테두리 · 글자 정렬 설정 */
+.linememo {
+    width: 82%;
+    margin: 1.2em auto;
+    padding: 0.6em 1em;
+    background-color: #fffdf3;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 1.95em, #d8d8d8 1.95em, #d8d8d8 2em);
+    border: 1px solid #d6c98a;
+    text-align: left;
+    text-indent: 0;
+    line-height: 2em;
+  }
+/* 바깥 여백 설정 */
+.linememo p {
+    margin: 0;
+    text-indent: 0;
+  }
+
+/* ── 출입증 ── */
+
+/* 배경 · 테두리 · 글자 정렬 설정 */
+p.visitor-pass {
+  max-width: 12em;
+  margin: 0 auto;
+  padding: 0.65em 1.1em 1.15em;
+  border: 1px solid #bdc7cf;
+  border-bottom: 0.28em solid #293e54;
+  border-radius: 0.5em;
+  background-color: #fafbfc;
+  color: #24364a;
+  font-family: sans-serif;
+  text-align: center;
+  text-indent: 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+/* 배경 · 테두리 · 배치 설정 */
+p.visitor-pass:before {
+  content: "";
+  display: block;
+  width: 1.65em;
+  height: 0.24em;
+  margin: 0 auto 0.9em;
+  border: 1px solid #bdc7cf;
+  border-radius: 1em;
+  background-color: #e3e8ed;
+}
+/* 글자색 · 글자 크기 · 배치 설정 */
+.visitor-pass .vp-label {
+  display: block;
+  color: #475e72;
+  font-size: 0.75em;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+}
+/* 글자 크기 · 배치 · 바깥 여백 설정 */
+.visitor-pass .vp-name {
+  display: block;
+  margin-top: 0.22em;
+  font-size: 1.55em;
+  font-weight: bold;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+}

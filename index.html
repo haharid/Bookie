@@ -20,6 +20,7 @@ function loadScript(src){
 async function ensureJSZip(){
   if(window.JSZip) return true;
   const urls=[
+    "js/vendor/jszip.min.js",
     "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
     "https://unpkg.com/jszip@3.10.1/dist/jszip.min.js",
     "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
@@ -45,8 +46,13 @@ window.addEventListener("load", async ()=>{
 <script src="js/board-css.js"></script>
 <script src="js/sns-css.js"></script>
 <script src="js/game-css.js"></script>
+<script src="js/bubble-css.js"></script>
 <link rel="stylesheet" href="css/game.css">
-<link rel="stylesheet" href="css/ui.css?v=4.0.112">
+<link rel="stylesheet" href="css/ui.css?v=4.0.132">
+<link rel="stylesheet" href="css/effect-editor.css?v=4.0.137.16">
+<link rel="stylesheet" href="css/effect-convert.css?v=4.0.131">
+<link rel="stylesheet" href="css/effect-word-tools.css?v=4.0.130">
+<link rel="stylesheet" href="css/effect-compare.css?v=4.0.137.4">
 <link rel="stylesheet" href="css/toc-review.css?v=4.0.119">
 </head>
 
@@ -415,7 +421,7 @@ margin-top:10px;
     <img src="assets/logo/favicon.png" alt="Bookie paw" class="footerPaw">
     <div>
       <strong>Bookie</strong>
-      <span>Version 4.0.119</span>
+      <span>Version 4.0.137.16</span>
     </div>
   </div>
   <div class="createdBy">Created by <strong>🦊 Soro</strong> &amp; <strong>🐱 Tiro</strong></div>
@@ -454,7 +460,7 @@ margin-top:10px;
 <script src="js/ui.js?v=4.0.118"></script>
 <script src="js/ending-marker.js?v=4.0.115"></script>
 <script src="js/toc-section-registry.js"></script>
-<script src="js/parser.js?v=4.0.118"></script>
+<script src="js/parser.js?v=4.0.137"></script>
 <script src="js/toc.js?v=4.0.119"></script>
 <script src="js/toc-review.js?v=4.0.119"></script>
 <script src="js/plugins/plugin-manager.js"></script>
@@ -469,7 +475,7 @@ margin-top:10px;
 <script src="js/step-registry.js"></script>
 <script src="js/pipeline.js"></script>
 <script src="js/engines/blankline-engine.js"></script>
-<script src="js/engines/paragraph-engine.js"></script>
+<script src="js/engines/paragraph-engine.js?v=4.0.137.15"></script>
 <script src="js/engines/dialogue-engine.js"></script>
 <script src="js/engines/fb-engine.js?v=4.0.116"></script>
 <script src="js/engines/game-chat-engine.js"></script>
@@ -503,7 +509,31 @@ margin-top:10px;
 <script src="js/app.js"></script>
 <script src="assets/default-cover-template.js"></script>
 <script src="js/default-cover.js"></script>
-<script src="js/epub-builder.js?v=4.0.118"></script>
+<script src="js/effect-render.js?v=4.0.137.16"></script>
+<script src="js/effect-draft-transfer.js?v=4.0.132"></script>
+<script src="js/effect-detect.js?v=4.0.137.16"></script>
+<script src="js/effect-range.js?v=4.0.137.1"></script>
+<script src="js/effect-search.js?v=4.0.132"></script>
+<script src="js/effect-edit-code.js?v=4.0.132"></script>
+<script src="js/effect-inline-format.js?v=4.0.130"></script>
+<script src="js/effect-word-format.js?v=4.0.132"></script>
+<script src="js/effect-word-tools.js?v=4.0.130"></script>
+<script src="js/effect-preset-catalog.js?v=4.0.137.1"></script>
+<script src="js/effect-user-template.js?v=4.0.133"></script>
+<script src="js/effect-template-store.js?v=4.0.137.1"></script>
+<script src="js/effect-presets.js?v=4.0.137.4"></script>
+<script src="js/effect-auto-social.js?v=4.0.137.16"></script>
+<script src="js/effect-auto-documents.js?v=4.0.137.9"></script>
+<script src="js/effect-legacy-default.js?v=4.0.134"></script>
+<script src="js/effect-auto.js?v=4.0.137.10"></script>
+<script src="js/effect-convert.js?v=4.0.137.1"></script>
+<script src="js/effect-convert-ui.js?v=4.0.131"></script>
+<script src="js/effect-role-fields.js?v=4.0.137.16"></script>
+<script src="js/effect-style-changes.js?v=4.0.137.16"></script>
+<script src="js/effect-examples.js?v=4.0.137.16"></script>
+<script src="js/effect-editor-ui.js?v=4.0.137.16"></script>
+<script src="js/effect-export.js?v=4.0.131"></script>
+<script src="js/epub-builder.js?v=4.0.132"></script>
 <script src="js/file.js?v=4.0.116"></script>
 </body>
 </html>

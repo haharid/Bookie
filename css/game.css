@@ -1,5 +1,10 @@
+@charset "UTF-8";
+/* 게임·시스템 */
+
+/* 게임·시스템 */
 /* Bookie game chat styles — EPUB에서는 style.css와 분리된 game.css로 포함됩니다. */
 
+/* 글자 크기 · 바깥 여백 설정 */
 .chat,
 .chat_wc,
 .chat_p,
@@ -17,48 +22,59 @@
   margin: 0.6em 0.2em;
 }
 
+/* 글자색 설정 */
 .chat {
   color: #ffffff;
 }
 
+/* 글자 정렬 · 글자색 설정 */
 .chat_wc {
   color: #ffffff;
   font-weight: bold;
   text-align: center;
 }
 
+/* 글자색 설정 */
 .chat_p {
   color: #ff90af;
 }
 
+/* 글자색 설정 */
 .chat_y {
   color: #ffde00;
 }
 
+/* 글자색 설정 */
 .chat_b {
   color: #83d8ff;
 }
 
+/* 글자색 설정 */
 .chat_g {
   color: #93ec5d;
 }
 
+/* 글자색 설정 */
 .chat_bb {
   color: #6f82d8;
 }
 
+/* 글자색 설정 */
 .chat_gg {
   color: #91ff66;
 }
 
+/* 글자색 설정 */
 .chat_or {
   color: #ff8c00;
 }
 
+/* 글자색 설정 */
 .chat_pp {
   color: #f252fa;
 }
 
+/* 배경 · 테두리 · 안쪽 여백 설정 */
 .pre1 {
   padding: 14px 8px;
   border: solid 3px #feaad1;
@@ -66,7 +82,402 @@
   background-color: #404040;
 }
 
+/* 테두리 · 바깥 여백 설정 */
 .chat_w {
   margin: 0.25em 0.5em 0.25em 1em;
   border-left: 0.2em solid #cacaca;
 }
+
+/* ── 시스템 경고와 깜박이는 글자 ── */
+
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.ex1 .aboard.sarcastic {
+    background: #1a1a1a;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 1.2em 1em;
+    margin: 0.5em;
+    text-align: center;
+    color: #e8e8e8;
+    font-family: "Courier New", monospace;
+    font-size: 0.95em;
+    letter-spacing: 0.07em;
+    box-shadow:
+      inset 0 0 12px rgba(255,255,255,0.05),
+      0 0 8px rgba(0,0,0,0.3);
+  }
+/* 깜박임·움직임 · 글자 그림자 설정 */
+.ex1 .atext {
+    text-shadow:
+      0 0 4px rgba(255,255,255,0.4),
+      0 0 10px rgba(150,150,150,0.25);
+    animation: ex1-ablink 1.8s infinite steps(2);
+  }
+
+  @keyframes ex1-ablink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.6; }
+  }
+
+/* ── 게임 ── */
+
+/* 테두리 · 글자색 · 글자 크기 설정 */
+.ex20 .dtable {
+    width: calc(100% - 1em);
+    margin: 1.5em auto;
+    border-collapse: collapse;
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 0.85em;  /* 전체 기본 크기 */
+    background: #2b2d31;
+    color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    table-layout: fixed;
+  }
+/* 테두리 · 글자 정렬 · 안쪽 여백 설정 */
+.ex20 .dtable th, .ex20 .dtable td {
+    padding: 0.6em;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    white-space: nowrap; /* ✅ 줄바꿈 방지 */
+  }
+/* 배경 설정 */
+.ex20 .dtable th {
+    background: #1e1f22;
+    font-weight: 600;
+  }
+/* 테두리 설정 */
+.ex20 .dtable tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* ✅ 이름칸 넓게, 글자크기 원래 유지 */
+/* 글자 정렬 · 글자 크기 · 안쪽 여백 설정 */
+.ex20 .dtable .name {
+    width: 50%;
+    text-align: left;
+    padding-left: 1em;
+    font-size: 1em; /* ✅ 이름 칸만 기본 크기로 복원 */
+  }
+
+  /* 나머지 칸은 좁게 유지 */
+/* 글자 크기 설정 */
+.ex20 .dtable th:not(.name), .ex20 .dtable td:not(.name) {
+    width: 16.6%;
+    font-size: 0.85em; /* Kill/Death/Assist 칸은 약간 작게 */
+  }
+/* 배경 설정 */
+.ex20 .dtable tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+  }
+
+/* ── 상태창2 ── */
+/* 리디북스용 푸른 상태창 · 시스템창 */
+/* 배치 설정 */
+.ex37 .rdsys, .ex37 .rdsys p {
+      display: block;
+      text-indent: 0;
+      word-break: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.ex37 .rdsys {
+      margin: 1.4em 0.35em;
+      padding: 0.75em 0.85em;
+      color: #163f59;
+      font-size: 0.92em;
+      line-height: 1.65;
+      text-align: left;
+
+      border: 1px solid #73c9ec;
+      border-left: 0.32em solid #35aee3;
+
+      background-color: #eaf8ff;
+      background-color: rgba(234, 248, 255, 0.9);
+      background-image: linear-gradient(
+        to bottom,
+        rgba(244, 252, 255, 0.94) 0%,
+        rgba(223, 244, 255, 0.88) 100%
+      );
+
+      box-shadow: inset 0 0 0 1px #ffffff;
+
+      page-break-before: auto;
+      page-break-after: auto;
+      page-break-inside: auto;
+
+      break-before: auto;
+      break-after: auto;
+      break-inside: auto;
+
+      overflow: visible;
+
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.ex37 .rdsys p {
+      margin: 0.38em 0;
+      padding: 0;
+      color: inherit;
+      font-size: 1em;
+      line-height: inherit;
+    }
+
+    /* 창 제목 */
+/* 테두리 · 글자 정렬 · 글자색 설정 */
+.ex37 .rdsys::before {
+      display: block;
+      margin: -0.1em 0 0.65em 0;
+      padding: 0 0 0.38em 0;
+
+      color: #1688bd;
+      font-size: 0.76em;
+      font-weight: bold;
+      line-height: 1.4;
+      letter-spacing: 0.16em;
+      text-align: center;
+
+      border-bottom: 1px solid #a9dff4;
+
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+.ex37 .rdsys-status::before {
+      content: "◆  STATUS  ◆";
+    }
+.ex37 .rdsys-message::before {
+      content: "◆  SYSTEM  ◆";
+    }
+.ex37 .rdsys-quest::before {
+      content: "◆  QUEST  ◆";
+    }
+/* 테두리 · 글자색 설정 */
+.ex37 .rdsys-warning::before {
+      content: "◆  WARNING  ◆";
+      color: #b66c24;
+      border-bottom-color: #efd0a5;
+    }
+
+    /* 이름 */
+/* 테두리 · 글자 정렬 · 글자색 설정 */
+.ex37 .rdsys-name {
+      padding: 0.1em 0 0.45em 0 !important;
+
+      color: #0c6390 !important;
+      font-size: 1.12em !important;
+      font-weight: bold;
+      text-align: center;
+
+      border-bottom: 1px dotted #acdced;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+/* 글자색 · 글자 크기 설정 */
+.ex37 .rdsys-name::before {
+      content: "NAME  /  ";
+      color: #5aabc9;
+      font-size: 0.68em;
+      letter-spacing: 0.08em;
+    }
+
+    /* 직업과 레벨 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ex37 .rdsys-level {
+      margin-bottom: 0.65em !important;
+
+      color: #47778e !important;
+      font-size: 0.84em !important;
+      text-align: center;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+/* 글자색 · 글자 크기 설정 */
+.ex37 .rdsys-level::before {
+      content: "CLASS  /  ";
+      color: #69a9c0;
+      font-size: 0.8em;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+    }
+
+    /* HP · MP · EXP */
+/* 테두리 · 글자색 · 글자 크기 설정 */
+.ex37 .rdsys-hp, .ex37 .rdsys-mp, .ex37 .rdsys-exp {
+      margin: 0.42em 0 !important;
+      padding: 0.24em 0.48em !important;
+
+      color: #18465f !important;
+      font-size: 0.88em !important;
+
+      border: 1px solid #b7e2f1;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* 색이 채워지는 비율은 각 % 숫자로 조절 */
+/* 배경 설정 */
+.ex37 .rdsys-hp {
+      background-color: #effaff;
+      background-image: linear-gradient(
+        to right,
+        #bdeaff 0%,
+        #bdeaff 82%,
+        #effaff 82%,
+        #effaff 100%
+      );
+    }
+/* 배경 설정 */
+.ex37 .rdsys-mp {
+      background-color: #effaff;
+      background-image: linear-gradient(
+        to right,
+        #c9dcff 0%,
+        #c9dcff 64%,
+        #effaff 64%,
+        #effaff 100%
+      );
+    }
+/* 배경 설정 */
+.ex37 .rdsys-exp {
+      background-color: #effaff;
+      background-image: linear-gradient(
+        to right,
+        #c9f0eb 0%,
+        #c9f0eb 38%,
+        #effaff 38%,
+        #effaff 100%
+      );
+    }
+/* 글자색 · 글자 크기 · 배치 설정 */
+.ex37 .rdsys-hp::before, .ex37 .rdsys-mp::before, .ex37 .rdsys-exp::before {
+      display: inline-block;
+      width: 4.2em;
+
+      color: #167aa8;
+      font-size: 0.86em;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+    }
+.ex37 .rdsys-hp::before {
+      content: "HP";
+    }
+.ex37 .rdsys-mp::before {
+      content: "MP";
+    }
+.ex37 .rdsys-exp::before {
+      content: "EXP";
+    }
+
+    /* 능력치 */
+/* 테두리 · 안쪽 여백 설정 */
+.ex37 .rdsys-str, .ex37 .rdsys-agi, .ex37 .rdsys-int, .ex37 .rdsys-luk {
+      padding: 0.12em 0.45em !important;
+      border-bottom: 1px dotted #c5e4ef;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+/* 글자색 · 글자 크기 · 배치 설정 */
+.ex37 .rdsys-str::before, .ex37 .rdsys-agi::before, .ex37 .rdsys-int::before, .ex37 .rdsys-luk::before {
+      display: inline-block;
+      width: 6.5em;
+
+      color: #478ba6;
+      font-size: 0.82em;
+      font-weight: bold;
+    }
+.ex37 .rdsys-str::before {
+      content: "근력  STR";
+    }
+.ex37 .rdsys-agi::before {
+      content: "민첩  AGI";
+    }
+.ex37 .rdsys-int::before {
+      content: "지력  INT";
+    }
+.ex37 .rdsys-luk::before {
+      content: "행운  LUK";
+    }
+
+    /* 특성 · 조건 · 보상 */
+/* 배경 · 테두리 · 바깥 여백 설정 */
+.ex37 .rdsys-trait, .ex37 .rdsys-condition, .ex37 .rdsys-reward {
+      margin-top: 0.68em !important;
+      padding: 0.48em 0.55em !important;
+
+      background-color: #f5fcff;
+      border: 1px solid #c4e7f4;
+
+      page-break-inside: auto;
+      break-inside: auto;
+    }
+/* 글자색 · 글자 크기 · 배치 설정 */
+.ex37 .rdsys-trait::before, .ex37 .rdsys-condition::before, .ex37 .rdsys-reward::before {
+      display: block;
+      margin-bottom: 0.18em;
+
+      color: #2e8db3;
+      font-size: 0.76em;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+    }
+.ex37 .rdsys-trait::before {
+      content: "[ UNIQUE TRAIT ]";
+    }
+.ex37 .rdsys-condition::before {
+      content: "[ CONDITION ]";
+    }
+.ex37 .rdsys-reward::before {
+      content: "[ REWARD ]";
+    }
+
+    /* 일반 시스템 문장 */
+/* 글자 정렬 설정 */
+.ex37 .rdsys-message {
+      text-align: center;
+    }
+/* 글자 정렬 · 바깥 여백 설정 */
+.ex37 .rdsys-message .rdsys-text {
+      margin: 0.55em 0 !important;
+      text-align: center;
+    }
+/* 글자색 설정 */
+.ex37 .rdsys-message .rdsys-text::before {
+      content: "《 ";
+      color: #4eaed1;
+    }
+/* 글자색 설정 */
+.ex37 .rdsys-message .rdsys-text::after {
+      content: " 》";
+      color: #4eaed1;
+    }
+
+    /* 경고창 */
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.ex37 .rdsys-warning {
+      color: #69441f;
+
+      border-color: #e0aa67;
+      border-left-color: #cc7e2f;
+
+      background-color: #fff8eb;
+      background-color: rgba(255, 248, 235, 0.9);
+      background-image: linear-gradient(
+        to bottom,
+        rgba(255, 253, 246, 0.94) 0%,
+        rgba(255, 242, 217, 0.88) 100%
+      );
+
+      box-shadow: inset 0 0 0 1px #ffffff;
+    }
+
+    /* 긴 내용에 사용하는 클래스 */
+.ex37 .rdsys-long, .ex37 .rdsys-long::before, .ex37 .rdsys-long::after {
+      page-break-inside: auto;
+      break-inside: auto;
+    }

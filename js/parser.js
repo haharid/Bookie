@@ -99,19 +99,55 @@ function collectFrontTocTitleKeys(tocLines, bodyLines){
     ? confirmed : [];
 }
 
+// Adjacent nonblank rows in one source file. EPUB inputs sometimes leave
+// several empty lines between every item in an on-screen list.
+function adjacentTocContentIndex(i, step){
+  let j = i + step;
+  while(j >= 0 && j < lines.length && isBlankLineAt(j)) j += step;
+  if(j < 0 || j >= lines.length || Math.max(i, j) >= getTocSourceFileEnd(Math.min(i, j))) return -1;
+  return j;
+}
+
 function isConsecutiveTocListLine(i){
   const pattern = /^(\d{1,5})\s*([.．、:：)])(?!\d)\s*(\S.*)$/;
   const current = normalizeChapterLine(lines[i]).match(pattern);
   if(!current) return false;
 
   return [-1, 1].some(offset => {
-    const neighborIndex = i + offset;
-    if(neighborIndex < 0 || neighborIndex >= lines.length) return false;
-    if(getTocSourceFileEnd(Math.min(i, neighborIndex)) <= Math.max(i, neighborIndex)) return false;
+    const neighborIndex = adjacentTocContentIndex(i, offset);
+    if(neighborIndex < 0) return false;
     const neighbor = normalizeChapterLine(lines[neighborIndex]).match(pattern);
     return !!neighbor && neighbor[2] === current[2] &&
       Number(neighbor[1]) === Number(current[1]) + offset;
   });
+}
+
+function isTocInlineDisplay(i, original, line){
+  // Numeric-colon titles with words ("1: 시작") remain valid. A complete
+  // mm:ss / hh:mm:ss token before a comment is a video time reference.
+  if(/^(?:\d{1,2}:)?\d{1,2}:[0-5]\d(?:[.,]\d+)?(?:\s|$)/.test(line)) return true;
+  if(/^\d{1,5}\s*[.．、)]\s*\S/.test(line) && /👍\s*\d+/u.test(line) && /👎\s*\d+/u.test(line)) return true;
+
+  const counter = /^\[\s*(\d{1,5})\s*\]$/;
+  const current = original.match(counter);
+  if(!current) return false;
+  const before = adjacentTocContentIndex(i,-1), after = adjacentTocContentIndex(i,1);
+  const n = Number(current[1]);
+  const numberAt = index => {
+    const match = index < 0 ? null : normalizeChapterLine(lines[index]).match(counter);
+    return match ? Number(match[1]) : null;
+  };
+  // Three neighboring descending counters, without any intervening body.
+  const fallingBefore = numberAt(before) === n+1, fallingAfter = numberAt(after) === n-1;
+  if(fallingBefore && fallingAfter ||
+     fallingBefore && numberAt(adjacentTocContentIndex(before,-1)) === n+2 ||
+     fallingAfter && numberAt(adjacentTocContentIndex(after,1)) === n-2) return true;
+
+  // A room/door sign often has a numeric plate and a second bracketed label.
+  // Keep standalone bracketed chapter numbers and ordinary subtitles.
+  return before >= 0 && after >= 0 &&
+    /(?:객실|호실|방\s*번호|문패|호수\s*표시|병실)/.test(lines[before]) &&
+    /^\[\s*[\p{L}][^\[\]]{0,45}\]$/u.test(normalizeChapterLine(lines[after]));
 }
 
 function createTocProfile(i){
@@ -158,6 +194,11 @@ function createTocProfile(i){
 
   if(isConsecutiveTocListLine(i)){
     reject("consecutive-numbered-list");
+    return profile;
+  }
+
+  if(isTocInlineDisplay(i, original, line)){
+    reject("inline-display");
     return profile;
   }
 
@@ -258,8 +299,35 @@ function autoDetectChapters(){
   const candidates = collectTocCandidates();
   logTocProfileSummary(candidates);
 
+  // Keep numbered options in a displayed poll together. A pair of rules
+  // and the poll heading bound the exclusion to that post.
+  const displayItems=new Set();
+  let fence=-1, poll=false;
+  const series=[],first=lines.findIndex(s=>s.trim());
+  const headingParts=s=>/^(.*?)\s+(\d{1,4})\s*화[.]?$/.exec(s.trim()) ||
+    /^(#)\s*[-–]\s*(\d{1,4})\s*화\s*[-–]$/.exec(s.trim());
+  const heading=first<0?null:headingParts(lines[first]);
+  for(let i=0;i<lines.length;i++){
+    const value=lines[i].trim();
+    if(heading){
+      const item=headingParts(value);
+      if(item && item[1]===heading[1])series.push([i,Number(item[2])]);
+    }
+    if(/^(?:[=─━―–-]\s*){6,}$/.test(value)){
+      if(poll && i-fence<=160)for(let k=fence+1;k<i;k++){
+        if(/^\s*\d{1,3}[.)]\s+\S/.test(lines[k]))displayItems.add(k);
+      }
+      fence=i;poll=false;
+    }else if(fence>=0 && i-fence<=6 && /^\s*\[(?:공지|투표)\].*투표/.test(value))poll=true;
+  }
+  if(series.length>=3 && series.every(([idx,n],j)=>!j || n===series[j-1][1]+1 && idx>series[j-1][0]+2)){
+    for(const [idx] of series)if(typeof BookieTocReview==="undefined" || !BookieTocReview.isExcluded(idx)){
+      current.add(idx);tocConfidence[idx]="sure";
+    }
+  }
   for(const candidate of candidates){
     const i = candidate.index;
+    if(displayItems.has(i) || /^\s*\d+(?:\.\d+)?\s*%[.]?\s*$/.test(lines[i]))continue;
     if(typeof BookieTocReview!=="undefined" && BookieTocReview.isExcluded(i)) continue;
     const score = candidate.score;
     if(score >= 7){
@@ -426,7 +494,8 @@ function getTitleSubtitleMergeAt(idx){
   if(typeof BookieEndingMarker!=="undefined" &&
      BookieEndingMarker.isSourceEndingLine(subtitleIndex,lines,document.getElementById("bookTitle")?.value)) return null;
   const subtitleProfile = createTocProfile(subtitleIndex);
-  if(subtitleProfile.score >= 7 || subtitleProfile.rejects.includes("consecutive-numbered-list")) return null;
+  if(subtitleProfile.score >= 7 || subtitleProfile.rejects.includes("consecutive-numbered-list") ||
+      subtitleProfile.rejects.includes("inline-display")) return null;
 
   const preview = (typeof window !== "undefined") ? window.BookieEditableFrontPreview : null;
   const ref = preview && typeof preview.tocRefFromCombinedIndex === "function"

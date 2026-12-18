@@ -1,3 +1,6 @@
+@charset "UTF-8";
+/* SNS 게시물·메시지·전화 알림 */
+
 /* =========================================
    RIDI SNS 공통
    Instagram / X
@@ -9,6 +12,7 @@
   box-sizing: border-box;
 }
 
+/* 상자 그림자 · 배경 · 테두리 설정 */
 .snsbox {
   width: 100%;
   max-width: none;
@@ -51,12 +55,14 @@
 
 /* 인스타 외곽선 */
 
+/* 테두리 설정 */
 .snsbox.sns-ig {
   border: 1px solid #833ab4;
 }
 
 /* X 외곽선 */
 
+/* 테두리 설정 */
 .snsbox.sns-x {
   border: 1px solid #cfd9de;
   border-top: 0.24em solid #0f1419;
@@ -65,6 +71,7 @@
 
 /* 기존 본문 p 스타일 초기화 */
 
+/* 글자 정렬 · 글자색 · 배치 설정 */
 .snsbox p {
   display: block;
   width: auto;
@@ -100,6 +107,7 @@
    상단 사용자 정보
    ========================================= */
 
+/* 배치 · 안쪽 여백 설정 */
 .snsbox .sns-head {
   display: -webkit-box;
   display: -webkit-flex;
@@ -126,6 +134,7 @@
 
 /* 프로필 사진 */
 
+/* 테두리 · 글자 정렬 · 글자 크기 설정 */
 .snsbox .sns-avatar {
   display: -webkit-box;
   display: -webkit-flex;
@@ -159,6 +168,7 @@
 
 /* 인스타 프로필 */
 
+/* 배경 · 테두리 · 글자색 설정 */
 .sns-ig .sns-avatar {
   border: 0.15em solid #ffffff;
 
@@ -187,12 +197,14 @@
 
 /* 인스타 게시물용 카메라 표시 */
 
+/* 글자색 설정 */
 .sns-ig .sns-ig-icon {
   position: relative;
   color: transparent;
   text-indent: 0;
 }
 
+/* 테두리 · 바깥 여백 설정 */
 .sns-ig .sns-ig-icon::before {
   content: "";
 
@@ -210,6 +222,7 @@
   border-radius: 0.38em;
 }
 
+/* 상자 그림자 · 테두리 · 바깥 여백 설정 */
 .sns-ig .sns-ig-icon::after {
   content: "";
 
@@ -231,6 +244,7 @@
 
 /* X 프로필 */
 
+/* 배경 · 글자색 설정 */
 .sns-x .sns-avatar {
   background: #0f1419;
   color: #ffffff;
@@ -248,6 +262,7 @@
 
 /* 사용자명 영역 */
 
+/* 배치 설정 */
 .snsbox .sns-user {
   display: block;
 
@@ -259,6 +274,7 @@
   overflow: visible;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-name {
   display: block;
 
@@ -274,6 +290,7 @@
   text-indent: 0;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-sub {
   display: block;
 
@@ -288,12 +305,14 @@
   text-indent: 0;
 }
 
+/* 글자색 설정 */
 .sns-x .sns-sub {
   color: #536471;
 }
 
 /* 인증 표시 */
 
+/* 글자색 설정 */
 .snsbox .sns-verified {
   color: #1d9bf0;
   font-weight: 700;
@@ -301,6 +320,7 @@
 
 /* 팔로우 */
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-follow {
   display: block;
 
@@ -318,6 +338,7 @@
 
 /* 더보기 */
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-more {
   display: block;
 
@@ -337,6 +358,7 @@
    게시물 이미지
    ========================================= */
 
+/* 테두리 · 글자 정렬 · 배치 설정 */
 .snsbox .sns-media {
   display: block;
 
@@ -360,6 +382,7 @@
   break-inside: avoid;
 }
 
+/* 글자색 · 글자 크기 · 안쪽 여백 설정 */
 .snsbox .sns-media-placeholder {
   padding: 5.5em 0.5em;
 
@@ -370,6 +393,7 @@
   line-height: 1.3;
 }
 
+/* 배경 설정 */
 .sns-ig .sns-media-placeholder {
   background: #833ab4;
   background:
@@ -388,6 +412,7 @@
     );
 }
 
+/* 배경 설정 */
 .sns-x .sns-media-placeholder {
   background: #1d9bf0;
   background:
@@ -408,6 +433,7 @@
 
 /* 실제 이미지 */
 
+/* 테두리 · 배치 · 바깥 여백 설정 */
 .snsbox .sns-media img {
   display: block;
 
@@ -428,51 +454,57 @@
    맥시멈 아이콘과 통계
    ========================================= */
 
+/* 글자색 · 배치 · 안쪽 여백 설정 */
 .snsbox .sns-actions {
   display: -webkit-box;
   display: -webkit-flex;
   display: flex;
+
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
 
   -webkit-box-align: center;
   -webkit-align-items: center;
   align-items: center;
 
   width: 100%;
-
   padding: 0.55em 0.2em 0.35em;
   overflow: visible;
-
   color: inherit;
 
-  page-break-inside: avoid;
-  break-inside: avoid;
+  page-break-inside: auto;
+  break-inside: auto;
 }
 
+/* 글자 크기 · 배치 · 바깥 여백 설정 */
 .snsbox .sns-action {
   display: block;
-
   margin-right: 1em;
-
   font-size: 1.2em;
-  line-height: 1;
-
-  white-space: nowrap;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: keep-all;
+  max-width: 100%;
   text-indent: 0;
 }
 
+/* 바깥 여백 설정 */
 .snsbox .sns-action-last {
   margin-right: 0;
   margin-left: auto;
 }
 
+/* 글자색 설정 */
 .sns-x .sns-actions {
   color: #536471;
 }
 
+/* 글자 크기 설정 */
 .sns-x .sns-action {
   font-size: 1em;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-meta {
   display: block;
 
@@ -494,6 +526,7 @@
    게시물 본문
    ========================================= */
 
+/* 테두리 · 배치 · 바깥 여백 설정 */
 .snsbox .sns-content {
   display: block;
 
@@ -513,10 +546,12 @@
   break-inside: auto;
 }
 
+/* 테두리 설정 */
 .sns-x .sns-content {
   border-top-color: #cfd9de;
 }
 
+/* 글자 크기 설정 */
 .snsbox .sns-content p {
   font-size: 1.1em;
   line-height: 1.55;
@@ -526,6 +561,7 @@
   font-weight: 700;
 }
 
+/* 글자색 설정 */
 .snsbox .sns-tag {
   color: #1d6fa5;
 }
@@ -534,6 +570,7 @@
    댓글
    ========================================= */
 
+/* 테두리 · 배치 · 바깥 여백 설정 */
 .snsbox .sns-comments {
   display: block;
 
@@ -553,10 +590,12 @@
   break-inside: auto;
 }
 
+/* 테두리 설정 */
 .sns-x .sns-comments {
   border-top-color: #cfd9de;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-comment-count {
   display: block;
 
@@ -573,6 +612,7 @@
   break-after: avoid;
 }
 
+/* 글자 크기 · 배치 · 바깥 여백 설정 */
 .snsbox .sns-comment {
   display: block;
 
@@ -588,11 +628,13 @@
   break-inside: auto;
 }
 
+/* 바깥 여백 설정 */
 .snsbox .sns-comment strong {
   margin-right: 0.35em;
   font-weight: 700;
 }
 
+/* 글자색 설정 */
 .snsbox .sns-comment-heart {
   color: #737373;
   white-space: nowrap;
@@ -600,6 +642,7 @@
 
 /* 게시 시각 */
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-time {
   display: block;
 
@@ -620,6 +663,7 @@
    X 타래
    ========================================= */
 
+/* 테두리 · 배치 · 바깥 여백 설정 */
 .snsbox .sns-thread {
   display: block;
 
@@ -639,6 +683,7 @@
   break-inside: auto;
 }
 
+/* 테두리 · 배치 · 바깥 여백 설정 */
 .snsbox .sns-thread-item {
   display: block;
 
@@ -658,6 +703,7 @@
   break-inside: auto;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .snsbox .sns-thread-name {
   display: block;
 
@@ -675,11 +721,13 @@
   break-after: avoid;
 }
 
+/* 글자색 설정 */
 .snsbox .sns-thread-handle {
   color: #536471;
   font-weight: 400;
 }
 
+/* 글자 크기 설정 */
 .snsbox .sns-thread-item p {
   font-size: 1em;
   line-height: 1.55;
@@ -689,19 +737,23 @@
    미니 버전
    ========================================= */
 
+/* 바깥 여백 설정 */
 .snsbox.sns-mini {
   margin: 1em 0;
 }
 
+/* 안쪽 여백 설정 */
 .snsbox.sns-mini .sns-head {
   padding-bottom: 0.5em;
 }
 
+/* 안쪽 여백 설정 */
 .snsbox.sns-mini .sns-content {
   padding-top: 0.55em;
   padding-bottom: 0.55em;
 }
 
+/* 안쪽 여백 설정 */
 .snsbox.sns-mini .sns-comments,
 .snsbox.sns-mini .sns-thread {
   padding-top: 0.55em;
@@ -718,6 +770,7 @@
   box-sizing: border-box;
 }
 
+/* 상자 그림자 · 배경 · 테두리 설정 */
 .igdm-box {
   width: 100%;
   max-width: none;
@@ -764,6 +817,7 @@
 
 /* DM 본문 p 스타일 초기화 */
 
+/* 글자 정렬 · 글자색 · 배치 설정 */
 .igdm-box p {
   display: block;
 
@@ -801,6 +855,7 @@
 
 /* DM 상단 사용자 정보 */
 
+/* 테두리 · 배치 · 안쪽 여백 설정 */
 .igdm-head {
   display: -webkit-box;
   display: -webkit-flex;
@@ -830,6 +885,7 @@
 
 /* DM 프로필 원형 */
 
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .igdm-avatar {
   display: -webkit-box;
   display: -webkit-flex;
@@ -887,12 +943,14 @@
 
 /* DM 전용 인스타 카메라 표시 */
 
+/* 글자색 설정 */
 .igdm-box .sns-ig-icon {
   position: relative;
   color: transparent;
   text-indent: 0;
 }
 
+/* 테두리 · 바깥 여백 설정 */
 .igdm-box .sns-ig-icon::before {
   content: "";
 
@@ -910,6 +968,7 @@
   border-radius: 0.38em;
 }
 
+/* 상자 그림자 · 테두리 · 바깥 여백 설정 */
 .igdm-box .sns-ig-icon::after {
   content: "";
 
@@ -931,6 +990,7 @@
 
 /* DM 사용자명 */
 
+/* 배치 설정 */
 .igdm-user {
   display: block;
 
@@ -942,6 +1002,7 @@
   overflow: visible;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .igdm-name {
   display: block;
 
@@ -957,6 +1018,7 @@
   text-indent: 0;
 }
 
+/* 글자색 · 글자 크기 · 배치 설정 */
 .igdm-status {
   display: block;
 
@@ -971,6 +1033,7 @@
   text-indent: 0;
 }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .igdm-info {
   display: block;
 
@@ -988,6 +1051,7 @@
 
 /* DM 대화 영역 */
 
+/* 배치 · 안쪽 여백 설정 */
 .igdm-chat {
   display: block;
 
@@ -1004,6 +1068,7 @@
   break-inside: auto;
 }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .igdm-day {
   display: block;
 
@@ -1023,6 +1088,7 @@
 
 /* DM 메시지 묶음 */
 
+/* 배치 · 바깥 여백 설정 */
 .igdm-left,
 .igdm-right {
   display: block;
@@ -1046,16 +1112,19 @@
   break-inside: auto;
 }
 
+/* 바깥 여백 설정 */
 .igdm-left {
   margin-right: 18%;
   margin-left: 0;
 }
 
+/* 바깥 여백 설정 */
 .igdm-right {
   margin-right: 0;
   margin-left: auto;
 }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .igdm-sender {
   display: block;
 
@@ -1078,6 +1147,7 @@
   최종 대화 글자 크기 0.9em
 */
 
+/* 테두리 · 글자 정렬 · 글자 크기 설정 */
 .igdm-box .igdm-bubble {
   display: block;
 
@@ -1122,6 +1192,7 @@
   width: fit-content;
 }
 
+/* 배경 · 테두리 · 글자색 설정 */
 .igdm-left .igdm-bubble {
   margin-right: auto;
 
@@ -1131,6 +1202,7 @@
   border-radius: 0.35em 1.15em 1.15em 1.15em;
 }
 
+/* 배경 · 테두리 · 글자색 설정 */
 .igdm-right .igdm-bubble {
   margin-left: auto;
 
@@ -1157,6 +1229,7 @@
 
 /* DM 메시지 반응 */
 
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .igdm-reaction {
   display: inline-block;
 
@@ -1181,6 +1254,7 @@
 
 /* 읽음 */
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .igdm-seen {
   display: block;
 
@@ -1200,6 +1274,7 @@
 
 /* DM 하단 입력창 */
 
+/* 테두리 · 배치 · 안쪽 여백 설정 */
 .igdm-compose {
   display: -webkit-box;
   display: -webkit-flex;
@@ -1224,6 +1299,7 @@
   break-inside: avoid;
 }
 
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .igdm-camera {
   display: -webkit-box;
   display: -webkit-flex;
@@ -1274,6 +1350,7 @@
   text-indent: 0;
 }
 
+/* 배경 · 테두리 · 글자 정렬 설정 */
 .igdm-placeholder {
   display: block;
 
@@ -1299,6 +1376,7 @@
   text-indent: 0;
 }
 
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
 .igdm-heart {
   display: block;
 
@@ -1313,3 +1391,782 @@
   text-align: center;
   text-indent: 0;
 }
+
+/* ── 디코 ── */
+
+/* 배경 · 테두리 · 글자색 설정 */
+.discord-example .dd {
+    background: #2b2d31;
+    border-radius: 10px;
+    padding: 1em;
+    margin: 1.5em 0.5em;
+    width: auto;
+    box-sizing: border-box;
+    font-family: "Noto Sans KR", sans-serif;
+    color: #dcddde;
+  }
+/* 배치 · 바깥 여백 설정 */
+.discord-example .dm {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.9em;
+  }
+/* 배경 · 테두리 · 바깥 여백 설정 */
+.discord-example .di {
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    margin-right: 0.6em;
+    object-fit: cover;
+    background: #5865f2;
+  }
+.discord-example .dt {
+    flex: 1;
+  }
+/* 배치 · 바깥 여백 설정 */
+.discord-example .dn {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    margin-bottom: 0.15em;
+  }
+/* 글자색 설정 */
+.discord-example .dn-name {
+    font-weight: 600;
+    color: #00aff4;
+  }
+/* 글자색 · 글자 크기 설정 */
+.discord-example .dn-time {
+    font-size: 0.75em;
+    color: #888;
+  }
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.discord-example .dc {
+    font-size: 0.85em;
+    line-height: 1.5;
+    color: #e0e0e0;
+    margin-top: 0.15em;
+  }
+/* 글자색 설정 */
+.discord-example .ex26-inline1 { color:#57f287; }
+
+/* ── 메시지2 ── */
+/* 메시지 창 공통 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
+.rmsg {
+      display: block;
+      margin: 3.1em .65em;
+      border: 2px solid #303030;
+      border-radius: .48em;
+      background-color: #f2f2f2;
+      color: #111;
+      font-family: sans-serif;
+      font-size: .9em;
+      line-height: 1.5;
+      text-align: left;
+      text-indent: 0;
+      overflow: visible;
+    }
+/* 배경 · 테두리 · 글자 정렬 설정 */
+.rmsg:before {
+      display: block;
+      padding: .38em .5em;
+      border-radius: .32em .32em 0 0;
+      background-color: #3a3a3a;
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+    }
+.rmsg-compose:before { content: "메시지 작성"; }
+.rmsg-inbox:before { content: "메시지함"; }
+/* 안쪽 여백 설정 */
+.rmsg .rmsg-body { padding: .7em; }
+/* 안쪽 여백 설정 */
+.rmsg-inbox .rmsg-body { padding: .9em; }
+/* 배치 · 바깥 여백 설정 */
+.rmsg .rmsg-body:before {
+      display: block;
+      margin: 0 0 .6em;
+      font-weight: bold;
+    }
+/* 바깥 여백 설정 */
+.rmsg-compose .rmsg-body:before {
+      content: "메시지 내용";
+      margin-left: .36em;
+    }
+.rmsg-inbox .rmsg-body:before { content: "받는 사람"; }
+
+    /* 본문에서 바꾸는 흰색 칸 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
+.rmsg .rmsg-recipient, .rmsg .rmsg-text {
+      display: block;
+      margin: 0;
+      padding: .62em .78em;
+      border: 1px solid #5a5a5a;
+      background-color: #fff;
+      color: #111;
+      font-family: inherit;
+      font-size: 1em;
+      line-height: 1.5;
+      text-align: left;
+      text-indent: 0;
+      white-space: normal;
+      word-break: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      overflow: visible;
+    }
+/* 바깥 여백 · 안쪽 여백 설정 */
+.rmsg .rmsg-recipient {
+      margin-bottom: .8em;
+      padding: .54em .48em;
+    }
+.rmsg .rmsg-text {
+      min-height: 4.8em;
+      page-break-inside: auto;
+      -webkit-column-break-inside: auto;
+      break-inside: auto;
+      orphans: 2;
+      widows: 2;
+    }
+.rmsg-inbox .rmsg-text { min-height: 5.6em; }
+
+    /* 짧은 창은 한 페이지에 모으고, 긴 글은 줄 단위로 이어짐 */
+.rmsg, .rmsg .rmsg-recipient {
+      page-break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      break-inside: avoid;
+    }
+.rmsg:before, .rmsg .rmsg-body:before, .rmsg .rmsg-recipient {
+      page-break-after: avoid;
+      -webkit-column-break-after: avoid;
+      break-after: avoid;
+    }
+.rmsg, .rmsg .rmsg-text {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+.rmsg-inbox.rmsg-inbox-text .rmsg-body:before {
+  content: "메시지 내용";
+}
+
+/* ── 메일2 ── */
+
+/* 배경 · 테두리 · 바깥 여백 설정 */
+.mail-example .mail-panel {
+  width:88%;
+  margin:1.5em auto;
+  border:1px solid #cfcfcf;
+  background:#fff;
+  border-radius:0.4em;
+  overflow:hidden;
+  text-indent:0;
+}
+/* 배경 · 테두리 · 글자 크기 설정 */
+.mail-example .mail_head {
+  padding:0.8em 1em;
+  background:#f6f6f6;
+  border-bottom:1px solid #e2e2e2;
+  font-size:0.9em;
+  line-height:1.6;
+}
+/* 안쪽 여백 설정 */
+.mail-example .mail_body {
+  padding:1em;
+  line-height:1.7;
+  text-indent:0;
+}
+/* 바깥 여백 설정 */
+.mail-example .mail-panel p {
+  margin:0.3em 0;
+  text-indent:0;
+}
+/* 글자색 설정 */
+.mail-example .mail_label {
+  color:#666;
+  font-weight:bold;
+}
+
+/* ── 공통 알림 카드 ── */
+/* 카드 종류에 따라 고정 표시되는 제목 */
+.notice-box .notice-title-missed:before {
+  content: "부재중 알림";
+}
+.notice-box .notice-title-general:before {
+  content: "알림";
+}
+/* 전화·메시지·일정·입금에 공용. notice-box 안에 notice-item을 필요한 만큼 넣습니다. */
+/* 배경 · 테두리 · 글자색 설정 */
+.notice-box {
+      width: calc(100% - 1em);
+      margin: 1.5em auto;
+      padding: 1.4em 0.8em;
+      box-sizing: border-box;
+
+      background: linear-gradient(to bottom, #273545, #18222d);
+      border: 1px solid #344454;
+      border-radius: 1em;
+      color: #fff;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+
+    /* 기본 p 스타일 차단 */
+/* 바깥 여백 · 안쪽 여백 설정 */
+.notice-box p {
+      margin: 0 !important;
+      padding: 0 !important;
+      text-indent: 0 !important;
+    }
+
+    /* 보낸 사람 또는 앱 이름 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.notice-box .notice-name {
+      color: #fff !important;
+      font-size: 1.15em;
+      font-weight: bold;
+      line-height: 1.5 !important;
+      text-align: center;
+    }
+
+    /* 알림 안내 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.notice-box .notice-title {
+      margin-top: 0.15em !important;
+      margin-bottom: 1.1em !important;
+      color: #aeb9c4 !important;
+      font-size: 0.78em;
+      line-height: 1.4 !important;
+      text-align: center;
+    }
+
+    /* 알림 한 줄 */
+/* 배경 · 테두리 · 배치 설정 */
+.notice-box .notice-item {
+      display: table;
+      width: 100%;
+      margin-top: 0.55em;
+      padding: 0.7em 0.8em;
+      box-sizing: border-box;
+
+      background: #fff;
+      border: 1px solid #d9dde1;
+      border-radius: 0.7em;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+
+    /* 아이콘 */
+/* 글자 정렬 · 글자 크기 · 배치 설정 */
+.notice-box .notice-icon {
+      display: table-cell;
+      width: 2.2em;
+      font-size: 1.1em;
+      line-height: 1.4;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    /* 알림 종류 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.notice-box .notice-text {
+      display: table-cell;
+      color: #222;
+      font-size: 0.92em;
+      line-height: 1.4;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    /* 알림 개수 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.notice-box .notice-count {
+      display: table-cell;
+      width: 2.5em;
+      color: #e54848;
+      font-size: 1em;
+      font-weight: bold;
+      line-height: 1.4;
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    /* 메시지 개수 */
+/* 글자색 설정 */
+.notice-box .notice-message .notice-count {
+      color: #3187dc;
+    }
+
+/* ── 블로그 ── */
+
+/* 배경 · 글자색 · 바깥 여백 설정 */
+.blog-example {
+  background-color: #ffffff;
+  font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  color: #1f1f1f;
+  line-height: 1.9;
+  margin: 1.2em;
+}
+
+/* 기본 본문 스타일 */
+/* 바깥 여백 설정 */
+.blog-example p {
+  margin: 1em 0;
+  text-indent: 1em;
+}
+
+/* 블로그 삽입 섹션 */
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.blog-example .blog-inline {
+  border: 1px solid #e2e5e8;
+  background-color: #fafbfc;
+  border-radius: 8px;
+  padding: 1.4em 1.6em;
+  margin: 2em 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  color: #222;
+  line-height: 1.8;
+}
+
+/* 블로그 헤더 */
+/* 테두리 · 바깥 여백 · 안쪽 여백 설정 */
+.blog-example .blog-header {
+  border-bottom: 1px solid #e8ebee;
+  margin-bottom: 1em;
+  padding-bottom: 0.6em;
+}
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.blog-example .blog-title {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+}
+/* 글자색 · 글자 크기 설정 */
+.blog-example .blog-meta {
+  font-size: 0.85em;
+  color: #777;
+}
+
+/* 블로그 본문 */
+/* 바깥 여백 설정 */
+.blog-example .blog-content p {
+  margin: 0.9em 0;
+  text-indent: 0;
+}
+/* 배경 · 테두리 · 글자색 설정 */
+.blog-example .blog-content blockquote {
+  border-left: 3px solid #00c73c;
+  background-color: #f9faf9;
+  margin: 1.2em 0;
+  padding: 0.5em 0.8em;
+  color: #444;
+  font-style: italic;
+}
+
+/* ── 스몰수신 ── */
+
+/* 배경 · 글자색 · 바깥 여백 설정 */
+.incoming-call-example {
+      font-family: "Noto Sans KR", sans-serif;
+      background-color: #fff;
+      color: #222;
+      margin: 2em;
+      line-height: 1.6;
+    }
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.incoming-call-example .incoming-call-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 0.8em 1em;
+      width: 85%;
+      max-width: 420px;
+      margin: 1.5em auto;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+/* 배치 설정 */
+.incoming-call-example .incoming-call-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+/* 글자색 · 글자 크기 설정 */
+.incoming-call-example .incoming-call-name {
+      font-weight: 700;
+      font-size: 1.1em;
+      color: #111;
+    }
+/* 글자색 · 글자 크기 설정 */
+.incoming-call-example .incoming-call-status {
+      font-size: 0.9em;
+      color: #666;
+    }
+/* 배치 설정 */
+.incoming-call-example .incoming-call-buttons {
+      display: flex;
+      align-items: center;
+      gap: 1.2em; /* ← 간격을 넓혔습니다 (기존 0.6em → 1.2em) */
+    }
+/* 테두리 · 글자색 · 글자 크기 설정 */
+.incoming-call-example .incoming-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1em;
+      font-weight: bold;
+    }
+/* 배경 설정 */
+.incoming-call-example .incoming-btn.incoming-accept {
+      background: #34b648; /* 초록색 */
+    }
+/* 배경 설정 */
+.incoming-call-example .incoming-btn.incoming-decline {
+      background: #e23b3b; /* 빨강색 */
+    }
+/* 글자색 · 글자 크기 · 바깥 여백 설정 */
+.incoming-call-example .incoming-arrow {
+      font-size: 0.8em;
+      color: #999;
+      margin-left: 0.3em;
+    }
+
+/* ── 연락처 ── */
+/* 전체 연락처 화면 */
+/* 배경 · 테두리 · 글자색 설정 */
+.ctz-phone {
+      width: 94%;
+      max-width: 30em;
+      margin: 1.2em auto;
+      padding: 1.1em 1em 1.3em;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      border: 0.06em solid #dedede;
+      border-radius: 1.3em;
+      color: #171717;
+      font-family: sans-serif;
+      overflow: visible;
+    }
+
+    /* 상단 */
+/* 배치 · 바깥 여백 설정 */
+.ctz-top {
+      display: table;
+      width: 100%;
+      margin-bottom: 0.8em;
+      box-sizing: border-box;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+/* 배치 설정 */
+.ctz-title, .ctz-add {
+      display: table-cell;
+      vertical-align: middle;
+    }
+/* 글자 정렬 · 글자 크기 설정 */
+.ctz-title {
+      font-size: 1.55em;
+      line-height: 1.3;
+      font-weight: bold;
+      text-align: left;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ctz-add {
+      width: 2em;
+      color: #3478f6;
+      font-size: 1.7em;
+      line-height: 1;
+      font-weight: normal;
+      text-align: right;
+    }
+
+    /* 검색창 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
+.ctz-search {
+      margin: 0 0 1em;
+      padding: 0.55em 0.8em;
+      box-sizing: border-box;
+      background-color: #eeeeef;
+      border-radius: 0.7em;
+      color: #777777;
+      font-size: 0.92em;
+      line-height: 1.4;
+      text-align: left;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+/* 글자색 · 배치 · 바깥 여백 설정 */
+.ctz-search-icon {
+      display: inline-block;
+      margin-right: 0.35em;
+      color: #737373;
+    }
+
+    /* 초성별 연락처 묶음 */
+/* 바깥 여백 · 안쪽 여백 설정 */
+.ctz-section {
+      margin: 0;
+      padding: 0;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+
+    /* 초성 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ctz-letter {
+      margin: 0;
+      padding: 0.55em 0.2em 0.25em;
+      color: #777777;
+      font-size: 0.82em;
+      line-height: 1.2;
+      font-weight: bold;
+      text-align: left;
+      text-indent: 0;
+
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* 연락처 한 줄 */
+/* 테두리 · 배치 · 바깥 여백 설정 */
+.ctz-row {
+      display: table;
+      width: 100%;
+      min-height: 3.2em;
+      margin: 0;
+      padding: 0.42em 0;
+      box-sizing: border-box;
+      border-bottom: 0.06em solid #e8e8e8;
+
+      page-break-inside: avoid;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+/* 배치 설정 */
+.ctz-avatar, .ctz-name, .ctz-call {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    /* 원형 프로필 */
+/* 배경 · 테두리 · 글자 정렬 설정 */
+.ctz-avatar {
+      width: 2.45em;
+      height: 2.45em;
+      box-sizing: border-box;
+      background-color: #e7ebf2;
+      border-radius: 50%;
+      color: #536277;
+      font-size: 0.95em;
+      line-height: 2.45em;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* 연락처 이름 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ctz-name {
+      padding: 0 0.65em;
+      color: #171717;
+      font-size: 1em;
+      line-height: 1.35;
+      font-weight: normal;
+      text-align: left;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* 전화 버튼 */
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.ctz-call {
+      width: 2.25em;
+      color: #3478f6;
+      font-size: 1.05em;
+      line-height: 1;
+      text-align: center;
+    }
+
+    /* 마지막 연락처 구분선 제거 */
+/* 테두리 설정 */
+.ctz-section .ctz-row:last-child {
+      border-bottom: 0;
+    }
+
+/* ── 입금알림 ── */
+/* 📱 은행 알림 카드 */
+/* 상자 그림자 · 배경 · 테두리 설정 */
+.bank-alert {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 320px;
+    margin: 0.5em auto;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 0.9em;
+    color: #222;
+  }
+
+  /* 헤더 영역 */
+/* 배경 · 테두리 · 글자색 설정 */
+.bank-header {
+    background: linear-gradient(90deg, #ffd34f, #ffcc00);
+    color: #333;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0;
+    padding: 0.5em 0.8em;
+    font-size: 0.85em;
+  }
+
+  /* 본문 영역 */
+/* 안쪽 여백 설정 */
+.bank-body {
+    padding: 0.8em;
+    line-height: 1.5;
+  }
+/* 글자색 설정 */
+.bank-body strong {
+    color: #0077cc;
+  }
+
+/* 간단 입금창: 은행명과 시간 없이 표시하며, 두 줄이 페이지 사이에서 갈라지지 않게 합니다. */
+.bank-simple {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.bank-simple .bank-balance {
+  margin-top: 0.25em;
+  font-size: 0.9em;
+  color: #444;
+}
+
+/* ── 전화번호부 ── */
+
+/* 배경 · 글자색 · 바깥 여백 설정 */
+.contact-list-example {
+      font-family: "Noto Sans KR", sans-serif;
+      background-color: #fff;
+      color: #222;
+      margin: 0;
+      padding: 2em 1.6em;
+      line-height: 1.7;
+    }
+/* 글자 정렬 · 글자색 · 바깥 여백 설정 */
+.contact-list-example h1 {
+      text-align: center;
+      color: #333;
+      margin: 1.4em 0 1em 0;
+    }
+/* 바깥 여백 설정 */
+.contact-list-example p {
+      margin: 1.2em 0;
+      text-indent: 1em;
+    }
+
+    /* 전화번호부 섹션 */
+/* 배경 · 테두리 · 바깥 여백 설정 */
+.contact-list-example .contact-section {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1.2em 1.4em;
+      margin: 2em 0;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.contact-list-example .contact-section h3 {
+      text-align: center;
+      color: #444;
+      font-size: 1.1em;
+      margin-bottom: 1em;
+    }
+/* 바깥 여백 설정 */
+.contact-list-example .contact-group {
+      margin-bottom: 1.6em;
+    }
+/* 테두리 · 글자색 · 글자 크기 설정 */
+.contact-list-example .letter {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      font-weight: bold;
+      font-size: 1em;
+      margin: 0.8em 0 0.3em 0;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 0.3em;
+      color: #555;
+    }
+/* 글자 크기 설정 */
+.contact-list-example .icon {
+      font-size: 1em;
+      opacity: 0.8;
+    }
+
+    /* 프로필 + 이름 + 번호 */
+/* 테두리 · 배치 · 안쪽 여백 설정 */
+.contact-list-example .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4em 0.6em;
+      border-bottom: 1px solid #eee;
+    }
+/* 배치 설정 */
+.contact-list-example .info-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+    }
+/* 배경 · 테두리 · 배치 설정 */
+.contact-list-example .profile {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ccc;
+      flex-shrink: 0;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* SVG 아이콘 중앙 배치 */
+/* 배경 설정 */
+.contact-list-example .profile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4.4 0-8 2-8 4.5V21h16v-2.5c0-2.5-3.6-4.5-8-4.5z"/></svg>') center/60% no-repeat;
+      opacity: 0.9;
+    }
+/* 글자색 설정 */
+.contact-list-example .contact-list-name {
+      font-weight: 600;
+      color: #000;
+    }
+/* 글자 정렬 · 글자색 · 글자 크기 설정 */
+.contact-list-example .number {
+      color: #666;
+      font-size: 0.9em;
+      text-align: right;
+    }
+
+/* ── 톡 ── */
+
+/* 글자 정렬 설정 */
+.ex51-inline1 { text-align: center; }

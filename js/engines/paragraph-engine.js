@@ -114,9 +114,18 @@ const BookieParagraphEngine = {
     const html = String(raw || "")
       .split("\n")
       .map(line=>{
-        const matched = line.match(/^[ \t\u3000]*((?:[ㄴ↳└⌞⤷][ \t\u3000]*)+)(.*)$/u);
+        // A line of initials can be the entire comment. Only explicit
+        // arrows may change, without moving the surrounding letters or gaps.
+        if(/^[\sㄴ↳└⌞⤷]+$/u.test(line)) return line.replace(/[↳└⌞]/gu, "⤷");
+
+        // Stop at a spoken "ㄴㄴ" or "ㄴㄷ". Spaced single letters still
+        // denote nesting, and a real arrow need not be separated by a space.
+        const matched = line.match(/^[ \t\u3000]*((?:(?:[↳└⌞⤷]|ㄴ(?![ㄴㄷ]))[ \t\u3000]*)+)(.*)$/u);
         if(!matched) return line;
 
+        if(/^ㄴ[ㄴㄷ]/u.test(matched[2])){
+          return line.slice(0, line.length - matched[2].length).replace(/[ㄴ↳└⌞]/gu, "⤷") + matched[2];
+        }
         const markerCount = (matched[1].match(/[ㄴ↳└⌞⤷]/gu) || []).length;
         const content = matched[2].trim();
         const key = `[[BOOKIE_REPLY_LINE_${replies.length}]]`;
@@ -152,7 +161,7 @@ const BookieParagraphEngine = {
       const safeContent = reply.content
         ? ` ${this.escapeHtml(reply.content, escapeFn)}`
         : "";
-      const replacement = `</p><p class="bb-r">${reply.arrows}${safeContent}</p><p>`;
+      const replacement = `</p><p>${reply.arrows}${safeContent}</p><p>`;
 
       output = output.replace(new RegExp(`[ \\t]*${escapedKey}[ \\t]*`, "g"), replacement);
     });
